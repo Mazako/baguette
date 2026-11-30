@@ -1,0 +1,25 @@
+---
+name: baguette-lesson
+description: Przygotuj lub zaktualizuj lekcję francuskiego A1 dla Baguette. Stosuj do planowania slajdów, recenzji w osobnych kontekstach i zapisu zatwierdzonej lekcji JSON wraz z materiałami.
+---
+
+# Tworzenie lekcji Baguette
+
+Odszukaj katalog projektu zawierający `docs/syllabus.md`. Przeczytaj syllabus, `docs/lesson-format.md`, część „Tworzenie lekcji w Codexie” z `docs/baguette-spec.md` i rejestr `docs/lesson-progress.md`. Sprawdź zapisane lekcje w `lessons/`, szczególnie te, których treść ma już znać uczeń. Jeśli użytkownik nie wskazał lekcji, wybierz pierwszą brakującą z syllabusa.
+
+## Plan i pierwsza recenzja
+
+1. Rozpisz po polsku cel i kolejność slajdów. Wskaż nowe słowa, zwroty, wymowę lub gramatykę, przykłady z życia i to, co sprawdzi każde ćwiczenie. Uwzględnij, że uczeń zaczyna od zera.
+2. Przekaż plan do niezależnej recenzji w nowym kontekście. Użyj subagenta bez historii bieżącej rozmowy i daj mu plan, zakres lekcji oraz zwięzły opis wcześniejszego materiału. Poproś, by jako nauczyciel francuskiego dla polskojęzycznych początkujących ocenił poprawność języka, poziom, kolejność materiału i zgodność z celem. Jeśli osobny kontekst jest niedostępny, zgłoś blokadę przed przedstawieniem planu jako zrecenzowanego.
+3. Uwzględnij poprawki i przedstaw użytkownikowi plan tekstowy wraz z decyzjami wymagającymi jego oceny. Daj mu możliwość zgłoszenia uwag przed przejściem do JSON-a.
+
+## Lekcja i druga recenzja
+
+1. Opracuj JSON zgodny z aktualnym formatem i przygotuj materiały w katalogu tymczasowym. Zweryfikuj online przydatne źródła. Ilustracje możesz wygenerować lub dobrać z sieci na licencji pozwalającej na użycie w kursie. Przy cudzym materiale zapisz wymagane informacje o autorze, źródle i licencji w `credit`. Podaj źródła przy podsumowaniu roboczej lekcji.
+2. Stosuj `textFr` lub `utterances` w słuchaniu zgodnie z formatem. W zadaniach mówionych stosuj `acceptedIpa` wyłącznie dla wybranych krótkich prób z modułu „Podstawy wymowy”.
+3. Przekaż drugiemu recenzentowi, również w nowym kontekście, uzgodniony plan, JSON, materiały i źródła. Poproś o sprawdzenie poprawności francuskiego, tłumaczeń, naturalności przykładów, wariantów odpowiedzi, poprawności wzorców IPA, jeśli występują, oraz tego, czy zadania ze słuchu wymagają odsłuchu. Popraw merytoryczne problemy ustalone w recenzji. Sprawdź parsowanie JSON-a, zgodność pól z formatem, unikalność identyfikatorów, klucz odpowiedzi i istnienie plików zasobów.
+4. Przedstaw wersję gotową do zapisu i poczekaj na akceptację użytkownika dla tej wersji. Po zmianie wpływającej na treść lub odpowiedzi ponów właściwą recenzję i przedstaw zaktualizowaną wersję do akceptacji.
+
+## Zapis
+
+Po akceptacji zapisz `lesson.json` i jego obrazy w `lessons/<moduł>/<lekcja>/`, zgodnie z numeracją i układem z dokumentacji. Zachowaj stabilny identyfikator istniejącej lekcji przy aktualizacji. Upewnij się, że po przeniesieniu JSON się parsuje, a ścieżki względne prowadzą do obrazów. Dodaj albo zaktualizuj wpis w `docs/lesson-progress.md` dopiero po skutecznym zapisie. Raportuj użytkownikowi ścieżkę do gotowej lekcji.
