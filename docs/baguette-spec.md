@@ -48,7 +48,7 @@ Synteza, rozpoznawanie i ocena wymowy działają wyłącznie lokalnie na Macu. W
 
 Tekst do syntezy pochodzi z `textFr`, kolejnych wypowiedzi dialogu albo `targetFr`. Głosy zmieniają się między zadaniami. W dialogu każda rola zachowuje swój głos, a różne role mają różne głosy. Model i głosy definiuje konfiguracja aplikacji. Wygenerowany dźwięk zapisujemy w lokalnej pamięci podręcznej zależnie od modelu, głosu, tekstu i tempa.
 
-**STT.** Docelowy sprzęt to MacBook Air z Apple M4 i 24 GB pamięci. Do rozpoznawania wypowiedzi używamy lokalnego Whisper **`large-v3-turbo` przez `mlx-whisper`**. Model dostaje nagranie i informację, że ma transkrybować po francusku. Oczekiwany zwrot służy dopiero aplikacji do porównania wyniku. [OpenAI – warianty Whisper](https://github.com/openai/whisper/blob/main/model-card.md) · [MLX – Whisper na Apple Silicon](https://github.com/ml-explore/mlx-examples/tree/main/whisper)
+**STT.** Docelowy sprzęt to MacBook Air z Apple M4 i 24 GB pamięci. Do rozpoznawania wypowiedzi używamy lokalnego Whisper **`large-v3-turbo` przez `mlx-audio`**. Model dostaje nagranie i informację, że ma transkrybować po francusku. Oczekiwany zwrot służy dopiero aplikacji do porównania wyniku. [OpenAI – warianty Whisper](https://github.com/openai/whisper/blob/main/model-card.md) · [MLX Audio – użycie Whispera](https://github.com/Neywa-Labs/mlx-audio/blob/main/docs/getting-started/quickstart-python.md#whisper)
 
 Uczeń sam rozpoczyna i kończy nagranie. Podczas syntezy, odtwarzania i rozpoznawania TUI pokazuje aktualny stan i pozwala przerwać operację lub wrócić do menu.
 

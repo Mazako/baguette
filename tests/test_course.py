@@ -1,0 +1,204 @@
+import json
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+from PIL import Image
+from textual.widgets import Button, Input, ListView, Static
+from textual_image.widget import TGPImage
+
+from baguette.answers import matches_answer
+from baguette.app import Baguette
+from baguette.audio import Clip
+from baguette.lessons import discover_lessons
+from baguette.progress import Progress
+from baguette.screens import LessonItem
+
+
+class FakeAudio:
+    def __init__(self):
+        self.played = []
+        self.recording = False
+        self.ipa_calls = []
+        self.results = iter(("Bonjour.", "tu", "ty"))
+
+    def speak(self, lines, stop, *, voice_offset=0):
+        self.played.append(lines)
+
+    def start_recording(self):
+        self.recording = True
+
+    def stop_recording(self):
+        self.recording = False
+        return Clip([], 16000)
+
+    def cancel_recording(self):
+        self.recording = False
+
+    def recognize(self, clip, ipa):
+        self.ipa_calls.append(ipa)
+        return next(self.results)
+
+
+def create_lesson(root):
+    directory = root / "lessons/01-wymowa/01-proba"
+    directory.mkdir(parents=True)
+    Image.new("RGB", (32, 24)).save(directory / "cup.png")
+    document = {
+        "version": 1,
+        "id": "proba",
+        "title": "Próba Baguette",
+        "objectivePl": "Sprawdzić nawigację i odpowiedzi.",
+        "slides": [
+            {
+                "id": "note", "type": "note", "title": "Wprowadzenie",
+                "blocks": [
+                    {"type": "text", "text": "Cześć!"},
+                    {"type": "list", "items": ["Jeden", "Dwa"]},
+                    {"type": "table", "headers": ["PL", "FR"], "rows": [["kawa", "café"]]},
+                ],
+            },
+            {
+                "id": "card", "type": "flashcard",
+                "front": {"pl": "kawa", "image": {"path": "cup.png", "altPl": "Filiżanka"}},
+                "back": {
+                    "fr": "un café",
+                    "partOfSpeech": "noun",
+                    "example": {"fr": "Je voudrais un café.", "pl": "Poproszę kawę."},
+                    "forms": {"plural": "des cafés"},
+                },
+            },
+            {"id": "translate", "type": "translation", "promptPl": "kawa", "answersFr": ["café"]},
+            {
+                "id": "hear", "type": "listening", "mode": "recognize", "promptPl": "Co słyszysz?",
+                "textFr": "Bonjour.", "choices": [{"id": "a", "text": "Cześć"}, {"id": "b", "text": "Do widzenia"}],
+                "correctChoiceId": "a", "explanationPl": "To powitanie.",
+            },
+            {
+                "id": "dialogue", "type": "listening", "mode": "extract", "promptPl": "Wpisz cenę.",
+                "utterances": [
+                    {"role": "client", "textFr": "Ça coûte combien ?"},
+                    {"role": "serveur", "textFr": "Deux euros."},
+                ],
+                "answers": ["2"],
+            },
+            {"id": "speak", "type": "pronunciation", "targetFr": "Bonjour."},
+            {"id": "ipa", "type": "pronunciation", "targetFr": "tu", "acceptedIpa": ["ty"]},
+        ],
+    }
+    path = directory / "lesson.json"
+    path.write_text(json.dumps(document), encoding="utf-8")
+    return path, document
+
+
+class CourseTests(unittest.IsolatedAsyncioTestCase):
+    async def test_full_lesson_and_persisted_completion(self):
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            create_lesson(root)
+            audio = FakeAudio()
+            with (
+                patch.dict("os.environ", {"NO_COLOR": "1"}),
+                patch("textual_image.renderable.tgp._send_tgp_message") as send_image,
+            ):
+                await self.run_lesson(root, audio, send_image)
+            self.assertEqual(Progress(root / "data.json").read(), {"proba"})
+            async with Baguette(root, kitty=False).run_test() as pilot:
+                item = pilot.app.screen.query_one(LessonItem)
+                self.assertIn("✓", str(item.title_label.render()))
+
+    async def run_lesson(self, root, audio, send_image):
+        async with Baguette(root, audio=audio, kitty=True).run_test(size=(100, 40)) as pilot:
+            await pilot.press("enter")
+            screen = pilot.app.screen
+            await pilot.press("right")
+            self.assertEqual(screen.index, 1)
+            image = screen.query_one("#card-image", TGPImage)
+            strips = image.render_lines(image.size.region)
+            image_id = next(
+                call.kwargs["i"] for call in reversed(send_image.call_args_list) if call.kwargs.get("a") == "p"
+            )
+            placeholder = next(segment for strip in strips for segment in strip if "\U0010eeee" in segment.text)
+            self.assertEqual(
+                placeholder.style.color.triplet, ((image_id >> 16) & 255, (image_id >> 8) & 255, image_id & 255),
+            )
+            await pilot.press("right")
+            self.assertEqual(screen.index, 1)
+            await pilot.click("#flip")
+            self.assertFalse(screen.query("#card-image"))
+            await pilot.click("#next")
+
+            field = screen.query_one("#answer", Input)
+            field.value = "cafe"
+            await pilot.press("enter")
+            self.assertTrue(screen.query_one("#next", Button).disabled)
+            field.value = " CAFÉ ! "
+            await pilot.press("enter")
+            await pilot.click("#next")
+
+            self.assertTrue(screen.query_one("#choice-0", Button).disabled)
+            await pilot.press("down")
+            self.assertEqual(screen.focused.id, "listen")
+            await pilot.press("enter")
+            await screen.workers.wait_for_complete()
+            self.assertEqual(screen.focused.id, "choice-0")
+            await pilot.press("down")
+            self.assertEqual(screen.focused.id, "choice-1")
+            await pilot.press("enter")
+            self.assertTrue(screen.query_one("#next", Button).disabled)
+            await pilot.press("up")
+            self.assertEqual(screen.focused.id, "choice-0")
+            await pilot.press("enter")
+            self.assertIn("To powitanie.", str(screen.query_one("#feedback", Static).render()))
+            await pilot.click("#next")
+
+            await pilot.click("#listen")
+            await pilot.pause()
+            self.assertEqual(audio.played[-1][1], ("serveur", "Deux euros."))
+            screen.query_one("#answer", Input).value = "2"
+            await pilot.press("enter")
+            await pilot.click("#next")
+
+            for correct in (True, False, True):
+                await pilot.pause(0.22)
+                await pilot.click("#record")
+                self.assertTrue(audio.recording)
+                await pilot.pause(0.22)
+                await pilot.click("#record")
+                await screen.workers.wait_for_complete()
+                self.assertEqual(
+                    screen.query_one("#next", Button).disabled, not correct,
+                    str(screen.query_one("#feedback", Static).render()),
+                )
+                if correct:
+                    await pilot.click("#next")
+
+            self.assertEqual(audio.ipa_calls, [False, True, True])
+            self.assertIsInstance(pilot.app.screen.query_one("#lessons"), ListView)
+
+    def test_invalid_lesson_does_not_hide_the_valid_one(self):
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            path, document = create_lesson(root)
+            bad = path.parent.with_name("02-bledna") / "lesson.json"
+            bad.parent.mkdir()
+            document["slides"] = [document["slides"][3] | {"correctChoiceId": "brak"}]
+            bad.write_text(json.dumps(document))
+            entries, errors = discover_lessons(root / "lessons")
+            self.assertEqual([entry.lesson.id for entry in entries], ["proba"])
+            self.assertIn("correctChoiceId", errors[0])
+
+    def test_corrupt_progress_is_preserved(self):
+        with TemporaryDirectory() as temporary:
+            path = Path(temporary) / "data.json"
+            path.write_text("{")
+            with self.assertRaises(ValueError):
+                Progress(path).complete("proba")
+            self.assertEqual(path.read_text(), "{")
+
+    def test_answer_normalization_keeps_french_spelling(self):
+        self.assertTrue(matches_answer("  C’EST   UN CAFÉ ! ", ["C'est un café."]))
+        self.assertFalse(matches_answer("cafe", ["café"]))
+        self.assertTrue(matches_answer("t y", ["ty"], ipa=True))
+        self.assertFalse(matches_answer("tu", ["ty"], ipa=True))

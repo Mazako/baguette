@@ -1,0 +1,122 @@
+Screen {
+    background: #141820;
+    color: #f6ece0;
+}
+
+MenuScreen, LessonScreen {
+    padding: 1 3 0 3;
+}
+
+#wordmark {
+    height: 1;
+    color: #f5bb78;
+    text-style: bold;
+}
+
+#subtitle, #objective, #position, .muted {
+    color: #b9b3b2;
+}
+
+#subtitle, #objective {
+    margin-bottom: 1;
+    height: auto;
+}
+
+#lesson-title {
+    text-style: bold;
+    color: #f5bb78;
+    height: auto;
+}
+
+#position {
+    margin-bottom: 1;
+}
+
+#lessons, #slide-content {
+    height: 1fr;
+    border: round #45434b;
+    background: #20242d;
+    padding: 0 1;
+}
+
+#lessons:focus {
+    border: round #f5bb78;
+}
+
+LessonItem {
+    padding: 0 1;
+}
+
+.module-label {
+    color: #f5bb78;
+    text-style: bold;
+    margin: 1 0 0 0;
+}
+
+#empty {
+    color: #b9b3b2;
+    height: 1fr;
+}
+
+#menu-errors {
+    max-height: 7;
+    height: auto;
+}
+
+SlideView {
+    height: auto;
+    padding: 1;
+}
+
+SlideView Static {
+    height: auto;
+    margin-bottom: 1;
+}
+
+SlideView Button, SlideView Input {
+    margin-bottom: 1;
+}
+
+.slide-title {
+    text-style: bold;
+    color: #f5bb78;
+}
+
+.example {
+    color: #a6d9ca;
+}
+
+#card-image {
+    width: auto;
+    max-width: 100%;
+    height: 12;
+    margin-bottom: 1;
+}
+
+DataTable {
+    height: auto;
+    max-height: 12;
+    margin-bottom: 1;
+}
+
+#feedback {
+    min-height: 1;
+    height: auto;
+    color: #a6d9ca;
+}
+
+.error, #feedback.error {
+    color: #ff9a91;
+}
+
+#navigation {
+    height: auto;
+}
+
+#navigation Button {
+    margin-right: 1;
+}
+
+Footer {
+    margin-top: 1;
+}

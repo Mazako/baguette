@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "id": "demo-tu-tout-zupa",
+  "title": "Demo Baguette — od tu i tout do zamówienia zupy",
+  "objectivePl": "Rozpoznaję różnicę między tu i tout, próbuję wymówić tu i potrafię poprosić o zupę po francusku.",
+  "slides": [
+    {
+      "id": "dwie-gloski",
+      "type": "note",
+      "title": "Francuskie u i ou przy zamawianiu",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Francuskie «u» w tu i «ou» w tout to dwie różne samogłoski. Znaki między ukośnikami opisują wymowę."
+        },
+        {
+          "type": "list",
+          "items": [
+            "/y/ jak w tu. Ustaw język jak do polskiego «i», a wargi zaokrąglij jak do «u». Spróbuj utrzymać język w tej samej pozycji.",
+            "/u/ jak w tout. Wymów głoskę zbliżoną do polskiego «u». Gdy mówisz samo tout, końcowe «t» jest nieme. To samo /u/ usłyszysz w soupe.",
+            "un i une to rodzajniki nieokreślone. Ucz się z nimi rzeczowników: un thé (rodzaj męski), une soupe (rodzaj żeński)."
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Francuski",
+            "Polski"
+          ],
+          "rows": [
+            [
+              "tu /ty/",
+              "ty"
+            ],
+            [
+              "tout /tu/",
+              "wszystko"
+            ],
+            [
+              "une soupe",
+              "zupa"
+            ],
+            [
+              "un thé",
+              "herbata"
+            ],
+            [
+              "s’il vous plaît",
+              "proszę"
+            ],
+            [
+              "Vous désirez ?",
+              "Co podać?"
+            ],
+            [
+              "Vous voulez… ?",
+              "Czy podać…?"
+            ],
+            [
+              "oui",
+              "tak"
+            ],
+            [
+              "merci",
+              "dziękuję"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fiszka-zupa",
+      "type": "flashcard",
+      "front": {
+        "pl": "zupa",
+        "image": {
+          "path": "media/zupa.jpg",
+          "altPl": "Miska zupy z warzywami i ziołami.",
+          "credit": "THOR, Soup Bowl. Kadrowanie: David Levy, Wikimedia Commons. CC BY 2.0. https://commons.wikimedia.org/wiki/File:Soup_Bowl_(cropped).jpg · https://creativecommons.org/licenses/by/2.0/"
+        }
+      },
+      "back": {
+        "fr": "une soupe",
+        "partOfSpeech": "noun",
+        "forms": {
+          "plural": "des soupes"
+        },
+        "example": {
+          "fr": "Une soupe, s’il vous plaît.",
+          "pl": "Poproszę zupę."
+        }
+      }
+    },
+    {
+      "id": "przetlumacz-zupe",
+      "type": "translation",
+      "promptPl": "Wpisz po francusku słowo «zupa» poznane na fiszce. Dodaj rodzajnik nieokreślony.",
+      "answersFr": [
+        "une soupe"
+      ],
+      "explanationPl": "Soupe jest rodzaju żeńskiego, więc używamy une."
+    },
+    {
+      "id": "rozpoznaj-slowo",
+      "type": "listening",
+      "mode": "recognize",
+      "textFr": "tout",
+      "promptPl": "Które francuskie słowo słyszysz?",
+      "choices": [
+        {
+          "id": "tu",
+          "text": "tu"
+        },
+        {
+          "id": "tout",
+          "text": "tout"
+        }
+      ],
+      "correctChoiceId": "tout",
+      "explanationPl": "Słychać /u/ jak w polskim «u». Tak brzmi «ou» w tout."
+    },
+    {
+      "id": "ustal-zamowienie",
+      "type": "listening",
+      "mode": "extract",
+      "utterances": [
+        {
+          "role": "serveur",
+          "textFr": "Vous désirez ?"
+        },
+        {
+          "role": "client",
+          "textFr": "Une soupe, merci."
+        }
+      ],
+      "promptPl": "Co zamawia klient? Wpisz po polsku nazwę zamówionej rzeczy.",
+      "answers": [
+        "zupę",
+        "zupa"
+      ],
+      "explanationPl": "Klient mówi une soupe, czyli zamawia zupę."
+    },
+    {
+      "id": "odpowiedz-kelnerowi",
+      "type": "listening",
+      "mode": "respond",
+      "textFr": "Vous voulez un thé ?",
+      "promptPl": "Wybierz odpowiedź, która potwierdza propozycję kelnera.",
+      "choices": [
+        {
+          "id": "soupe",
+          "text": "Oui, une soupe, s’il vous plaît."
+        },
+        {
+          "id": "the",
+          "text": "Oui, un thé, s’il vous plaît."
+        }
+      ],
+      "correctChoiceId": "the",
+      "explanationPl": "Kelner proponuje un thé, czyli herbatę."
+    },
+    {
+      "id": "wymow-tu",
+      "type": "pronunciation",
+      "targetFr": "tu",
+      "acceptedIpa": [
+        "ty"
+      ]
+    },
+    {
+      "id": "powiedz-zamowienie",
+      "type": "pronunciation",
+      "targetFr": "Une soupe, s’il vous plaît."
+    }
+  ]
+}
