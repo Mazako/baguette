@@ -10,6 +10,10 @@ from .progress import Progress
 from .screens import MenuScreen
 
 
+def in_kitty() -> bool:
+    return bool(os.environ.get("KITTY_WINDOW_ID")) or os.environ.get("TERM") == "xterm-kitty"
+
+
 class Baguette(App[None]):
     TITLE = "Baguette"
     CSS_PATH = "baguette.tcss"
@@ -25,10 +29,7 @@ class Baguette(App[None]):
             self.errors.append(f"Nie można odczytać data.json: {error}")
         self.audio = audio if audio is not None else Audio(root / ".baguette")
         self.audio_executor = ThreadPoolExecutor(max_workers=1)
-        self.kitty = (
-            bool(os.environ.get("KITTY_WINDOW_ID") or os.environ.get("TERM") == "xterm-kitty")
-            if kitty is None else kitty
-        )
+        self.kitty = in_kitty() if kitty is None else kitty
 
     def on_mount(self) -> None:
         self.push_screen(MenuScreen())

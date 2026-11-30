@@ -12,9 +12,71 @@ from textual.screen import Screen
 from textual.widgets import Button, Footer, Input, ListItem, ListView, Static
 
 from .answers import matches_answer
-from .audio import Clip
+from .audio import Clip, VOICES
+from .banner import CourseBanner
 from .lessons import CourseEntry, Flashcard, Listening, Note, Pronunciation, Slide, Translation
 from .slides import SlideView
+
+
+def slide_clips(lesson_id: str, slide: Slide, *, answers: bool = False) -> list[tuple[str, str]]:
+    if answers:
+        if isinstance(slide, Translation):
+            texts = slide.answersFr
+        elif isinstance(slide, Listening) and slide.choices:
+            texts = [choice.textFr or choice.text for choice in slide.choices]
+        else:
+            return []
+        lines = [("client", text) for text in texts]
+    elif isinstance(slide, Flashcard):
+        lines = [("narrator", slide.back.fr), ("narrator", slide.back.example.fr)]
+    elif isinstance(slide, Listening):
+        lines = [(u.role, u.textFr) for u in slide.utterances] if slide.utterances else [("narrator", slide.textFr)]
+    elif isinstance(slide, Pronunciation):
+        lines = [("narrator", slide.targetFr)]
+    else:
+        return []
+    offset = sha256(f"{lesson_id}/{slide.id}".encode()).digest()[0] + answers
+    voices = tuple(VOICES)
+    assigned = {}
+    clips = []
+    for role, text in lines:
+        voice = assigned.setdefault(role, voices[(offset + len(assigned)) % len(voices)])
+        clips.append((text, voice))
+    return clips
+
+
+class LoadingScreen(Screen):
+    BINDINGS = [Binding("escape", "dismiss", "Menu")]
+
+    def __init__(self, entry: CourseEntry) -> None:
+        super().__init__()
+        self.entry = entry
+
+    def compose(self) -> ComposeResult:
+        yield Static(self.entry.lesson.title, classes="slide-title", markup=False)
+        yield Static("Przygotowywanie dźwięków…", id="loading", markup=False)
+        yield Footer()
+
+    def on_mount(self) -> None:
+        self.run_worker(self.prepare())
+
+    async def prepare(self) -> None:
+        lesson = self.entry.lesson
+        clips = dict.fromkeys(
+            clip for slide in lesson.slides for answers in (False, True)
+            for clip in slide_clips(lesson.id, slide, answers=answers)
+        )
+        status = self.query_one("#loading", Static)
+        loop = asyncio.get_running_loop()
+        try:
+            for index, (text, voice) in enumerate(clips, 1):
+                status.update(f"Przygotowywanie dźwięków… {index} / {len(clips)}")
+                await loop.run_in_executor(self.app.audio_executor, self.app.audio.synthesize, text, voice)
+        except Exception as error:
+            status.update(f"Błąd przygotowania dźwięku: {error}\nWróć do menu klawiszem Esc, aby spróbować ponownie.")
+            return
+        if self.is_current:
+            self.app.switch_screen(LessonScreen(self.entry))
 
 
 class LessonItem(ListItem):
@@ -33,7 +95,7 @@ class MenuScreen(Screen):
     BINDINGS = [Binding("q", "app.quit", "Wyjdź")]
 
     def compose(self) -> ComposeResult:
-        yield Static("BAGUETTE", id="wordmark")
+        yield CourseBanner(id="wordmark")
         yield Static("Francuski od zera do A1", id="subtitle")
         entries = self.app.entries
         if entries:
@@ -41,7 +103,9 @@ class MenuScreen(Screen):
             for module, group in groupby(entries, key=lambda entry: entry.module):
                 items.append(ListItem(Static(module, classes="module-label", markup=False), disabled=True))
                 items.extend(LessonItem(entry, entry.lesson.id in self.app.completed) for entry in group)
-            yield ListView(*items, id="lessons")
+            lessons = ListView(*items, id="lessons")
+            lessons.border_title = "Lekcje"
+            yield lessons
         else:
             yield Static(
                 "Brak zapisanych lekcji. Zatwierdzone lekcje z katalogu lessons/ pojawią się tutaj.",
@@ -56,7 +120,7 @@ class MenuScreen(Screen):
     @on(ListView.Selected)
     def open_lesson(self, event: ListView.Selected) -> None:
         if isinstance(event.item, LessonItem):
-            self.app.push_screen(LessonScreen(event.item.entry))
+            self.app.push_screen(LoadingScreen(event.item.entry))
 
     def on_screen_resume(self) -> None:
         for item in self.query(LessonItem):
@@ -66,10 +130,10 @@ class MenuScreen(Screen):
 class LessonScreen(Screen):
     BINDINGS = [
         Binding("escape", "leave", "Menu"),
-        Binding("left", "previous", "Wstecz"),
-        Binding("right", "next", "Dalej"),
-        Binding("up", "move_choice(-1)", show=False, priority=True),
-        Binding("down", "move_choice(1)", "Wybierz odpowiedź", key_display="↑↓", priority=True),
+        Binding("left", "previous", "Wstecz", priority=True),
+        Binding("right", "next", "Dalej", priority=True),
+        Binding("up", "move_control(-1)", show=False, priority=True),
+        Binding("down", "move_control(1)", "Wybierz", key_display="↑↓", priority=True),
     ]
 
     def __init__(self, entry: CourseEntry) -> None:
@@ -133,6 +197,8 @@ class LessonScreen(Screen):
                 button.disabled = self.busy or self.recording
             elif isinstance(slide, Listening):
                 button.disabled = self.busy or slide.id not in self.heard
+        for transcript in self.query("#transcript"):
+            transcript.display = slide.id in self.passed
         for field in self.query(Input):
             field.disabled = self.busy or (isinstance(slide, Listening) and slide.id not in self.heard)
 
@@ -170,19 +236,24 @@ class LessonScreen(Screen):
         self.dismiss()
 
     def check_action(self, action: str, parameters: tuple[object, ...]) -> bool | None:
-        if action == "move_choice":
-            slide = self.slide
-            return bool(isinstance(slide, Listening) and slide.choices and slide.id in self.heard and not self.busy)
+        if action in ("previous", "next") and isinstance(self.focused, Input):
+            return False
+        if action == "move_control":
+            return not self.busy
         return super().check_action(action, parameters)
 
-    def action_move_choice(self, direction: int) -> None:
-        choices = list(self.query("Button.answer-choice"))
-        focused = self.focused
-        if focused in choices:
-            index = max(0, min(choices.index(focused) + direction, len(choices) - 1))
+    def action_move_control(self, direction: int) -> None:
+        if isinstance(self.slide, Note):
+            self.query_one("#slide-content", VerticalScroll).scroll_relative(y=direction, animate=False)
+            return
+        controls = [widget for widget in self.query("SlideView Button, SlideView Input") if not widget.disabled]
+        if not controls:
+            return
+        if self.focused in controls:
+            index = max(0, min(controls.index(self.focused) + direction, len(controls) - 1))
         else:
-            index = 0 if direction > 0 else len(choices) - 1
-        choices[index].focus()
+            index = 0 if direction > 0 else len(controls) - 1
+        controls[index].focus()
 
     async def action_previous(self) -> None:
         if self.index:
@@ -227,10 +298,23 @@ class LessonScreen(Screen):
         if correct:
             self.passed.add(slide.id)
             self.show_feedback("Dobrze." + explanation)
-            self.query_one("#next", Button).focus()
+            if isinstance(slide, Listening):
+                self.call_after_refresh(self.query_one("#transcript").scroll_visible, animate=False)
         else:
             self.passed.discard(slide.id)
             self.show_feedback("Spróbuj ponownie." + explanation, error=True)
+
+        if isinstance(slide, Listening) and slide.choices:
+            clips = slide_clips(self.entry.lesson.id, slide, answers=True)
+            index = next(i for i, choice in enumerate(slide.choices) if choice.id == value)
+            self.speak([clips[index]], kind="answer")
+        elif correct:
+            if isinstance(slide, Translation):
+                clips = slide_clips(self.entry.lesson.id, slide, answers=True)
+                clips = [next(clip for clip in clips if matches_answer(value, [clip[0]]))]
+            else:
+                clips = slide_clips(self.entry.lesson.id, slide)
+            self.speak(clips, kind="answer")
 
     @on(Input.Submitted, "#answer")
     def submit_input(self, event: Input.Submitted) -> None:
@@ -250,7 +334,10 @@ class LessonScreen(Screen):
                 view.flipped = not view.flipped
                 await view.recompose()
                 self.refresh_slide_controls()
-                self.focus_slide()
+                if view.flipped:
+                    self.query_one("#listen", Button).focus()
+                else:
+                    self.focus_slide()
             case "check":
                 self.submit(self.query_one("#answer", Input).value)
             case "listen":
@@ -267,22 +354,14 @@ class LessonScreen(Screen):
                     self.submit(self.slide.choices[index].id)
 
     def listen(self) -> None:
-        slide = self.slide
-        if isinstance(slide, Listening):
-            if slide.utterances:
-                lines = [(line.role, line.textFr) for line in slide.utterances]
-            else:
-                lines = [("narrator", slide.textFr)]
-        elif isinstance(slide, Pronunciation):
-            lines = [("narrator", slide.targetFr)]
-        else:
-            return
+        self.speak(slide_clips(self.entry.lesson.id, self.slide), kind="listen")
+
+    def speak(self, clips: list[tuple[str, str]], *, kind: str) -> None:
         audio = self.app.audio
-        voice_offset = sha256(f"{self.entry.lesson.id}/{slide.id}".encode()).digest()[0]
         self.do_audio(
-            "Przygotowanie i odtwarzanie…",
-            lambda stop: audio.speak(lines, stop, voice_offset=voice_offset),
-            kind="listen",
+            "Odtwarzanie…",
+            lambda stop: audio.speak(clips, stop),
+            kind=kind,
         )
 
     def record(self) -> None:
@@ -314,7 +393,11 @@ class LessonScreen(Screen):
         slide = self.slide
         stop = self.stop_audio = Event()
         self.busy = True
-        self.show_feedback(message)
+        previous_focus = self.focused
+        if kind == "answer":
+            self.refresh_slide_controls()
+        else:
+            self.show_feedback(message)
 
         async def run() -> None:
             try:
@@ -332,10 +415,18 @@ class LessonScreen(Screen):
                 self.show_feedback("")
                 if slide.id not in self.passed:
                     self.query_one("#answer" if slide.mode == "extract" else "#choice-0").focus()
+            elif kind == "answer":
+                self.refresh_slide_controls()
+                if slide.id in self.passed:
+                    self.query_one("#next", Button).focus()
+                elif previous_focus is not None:
+                    previous_focus.focus()
             elif kind == "recognize" and isinstance(slide, Pronunciation):
                 self.pronunciation_result(slide, result)
             else:
                 self.show_feedback("")
+                if previous_focus is not None:
+                    previous_focus.focus()
 
         self.run_worker(run())
 
@@ -349,6 +440,7 @@ class LessonScreen(Screen):
             self.passed.discard(slide.id)
             result = f"Rozpoznano: {recognized}." if recognized else "Nie udało się rozpoznać wypowiedzi."
             self.show_feedback(f"{result} Spróbuj ponownie.", error=True)
+            self.query_one("#record", Button).focus()
 
     def on_unmount(self) -> None:
         self.stop_recording_or_audio()

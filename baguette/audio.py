@@ -4,7 +4,7 @@ from hashlib import sha256
 from math import gcd
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-from threading import Event
+from threading import Event, RLock
 import json
 import wave
 
@@ -46,6 +46,12 @@ class Clip:
 
 class Audio:
     def __init__(self, directory: Path) -> None:
+        try:
+            from tqdm import tqdm
+        except ImportError:
+            pass
+        else:
+            tqdm.set_lock(RLock())
         self.directory = directory
         self._recording = None
         self._parts = []
@@ -122,16 +128,13 @@ class Audio:
                     return
                 stream.write(samples[index:index + 1024].reshape(-1, 1))
 
-    def speak(self, lines: Iterable[tuple[str, str]], stop: Event, *, voice_offset: int = 0) -> None:
-        voices = tuple(VOICES)
-        assigned = {}
-        for role, text in lines:
+    def speak(self, clips: Iterable[tuple[str, str]], stop: Event) -> None:
+        for text, voice in clips:
             if stop.is_set():
                 return
-            voice = assigned.setdefault(role, voices[(voice_offset + len(assigned)) % len(voices)])
-            self.play(read_wave(self._synthesize(text, voice)), stop)
+            self.play(read_wave(self.synthesize(text, voice)), stop)
 
-    def _synthesize(self, text: str, voice: str) -> Path:
+    def synthesize(self, text: str, voice: str) -> Path:
         reference = self.directory / "voices" / f"{voice}.wav"
         if not reference.is_file():
             raise AudioError("Brak próbki głosu. Uruchom setup-audio.")

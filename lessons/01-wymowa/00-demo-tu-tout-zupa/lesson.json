@@ -117,7 +117,8 @@
         }
       ],
       "correctChoiceId": "tout",
-      "explanationPl": "Słychać /u/ jak w polskim «u». Tak brzmi «ou» w tout."
+      "explanationPl": "Słychać /u/ jak w polskim «u». Tak brzmi «ou» w tout.",
+      "textPl": "wszystko"
     },
     {
       "id": "ustal-zamowienie",
@@ -126,11 +127,13 @@
       "utterances": [
         {
           "role": "serveur",
-          "textFr": "Vous désirez ?"
+          "textFr": "Vous désirez ?",
+          "textPl": "Co podać?"
         },
         {
           "role": "client",
-          "textFr": "Une soupe, merci."
+          "textFr": "Une soupe, merci.",
+          "textPl": "Poproszę zupę, dziękuję."
         }
       ],
       "promptPl": "Co zamawia klient? Wpisz po polsku nazwę zamówionej rzeczy.",
@@ -149,15 +152,18 @@
       "choices": [
         {
           "id": "soupe",
-          "text": "Oui, une soupe, s’il vous plaît."
+          "text": "Oui, une soupe, s’il vous plaît.",
+          "textPl": "Tak, poproszę zupę."
         },
         {
           "id": "the",
-          "text": "Oui, un thé, s’il vous plaît."
+          "text": "Oui, un thé, s’il vous plaît.",
+          "textPl": "Tak, poproszę herbatę."
         }
       ],
       "correctChoiceId": "the",
-      "explanationPl": "Kelner proponuje un thé, czyli herbatę."
+      "explanationPl": "Kelner proponuje un thé, czyli herbatę.",
+      "textPl": "Czy podać herbatę?"
     },
     {
       "id": "wymow-tu",

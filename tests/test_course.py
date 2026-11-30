@@ -18,13 +18,22 @@ from baguette.screens import LessonItem
 
 class FakeAudio:
     def __init__(self):
+        self.prepared = []
         self.played = []
         self.recording = False
+        self.replayed = []
         self.ipa_calls = []
         self.results = iter(("Bonjour.", "tu", "ty"))
 
-    def speak(self, lines, stop, *, voice_offset=0):
-        self.played.append(lines)
+    def synthesize(self, text, voice):
+        self.prepared.append((text, voice))
+
+    def speak(self, clips, stop):
+        assert all(clip in self.prepared for clip in clips)
+        self.played.append(clips)
+
+    def play(self, clip, stop):
+        self.replayed.append(clip)
 
     def start_recording(self):
         self.recording = True
@@ -72,7 +81,7 @@ def create_lesson(root):
             {"id": "translate", "type": "translation", "promptPl": "kawa", "answersFr": ["café"]},
             {
                 "id": "hear", "type": "listening", "mode": "recognize", "promptPl": "Co słyszysz?",
-                "textFr": "Bonjour.", "choices": [{"id": "a", "text": "Cześć"}, {"id": "b", "text": "Do widzenia"}],
+                "textFr": "Bonjour.", "choices": [{"id": "a", "text": "Cześć", "textFr": "Bonjour."}, {"id": "b", "text": "Do widzenia", "textFr": "Au revoir."}],
                 "correctChoiceId": "a", "explanationPl": "To powitanie.",
             },
             {
@@ -125,9 +134,9 @@ class CourseTests(unittest.IsolatedAsyncioTestCase):
             )
             await pilot.press("right")
             self.assertEqual(screen.index, 1)
-            await pilot.click("#flip")
+            await pilot.press("enter")
             self.assertFalse(screen.query("#card-image"))
-            await pilot.click("#next")
+            await pilot.press("right")
 
             field = screen.query_one("#answer", Input)
             field.value = "cafe"
@@ -135,7 +144,7 @@ class CourseTests(unittest.IsolatedAsyncioTestCase):
             self.assertTrue(screen.query_one("#next", Button).disabled)
             field.value = " CAFÉ ! "
             await pilot.press("enter")
-            await pilot.click("#next")
+            await pilot.press("right")
 
             self.assertTrue(screen.query_one("#choice-0", Button).disabled)
             await pilot.press("down")
@@ -147,32 +156,46 @@ class CourseTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(screen.focused.id, "choice-1")
             await pilot.press("enter")
             self.assertTrue(screen.query_one("#next", Button).disabled)
+            self.assertEqual(audio.played[-1][0][0], "Au revoir.")
             await pilot.press("up")
             self.assertEqual(screen.focused.id, "choice-0")
             await pilot.press("enter")
+            self.assertEqual(audio.played[-1][0][0], "Bonjour.")
             self.assertIn("To powitanie.", str(screen.query_one("#feedback", Static).render()))
-            await pilot.click("#next")
+            await pilot.press("right")
 
-            await pilot.click("#listen")
+            await pilot.press("enter")
             await pilot.pause()
-            self.assertEqual(audio.played[-1][1], ("serveur", "Deux euros."))
+            self.assertEqual(audio.played[-1][1][0], "Deux euros.")
             screen.query_one("#answer", Input).value = "2"
             await pilot.press("enter")
-            await pilot.click("#next")
+            await pilot.press("right")
+
+            self.assertEqual(audio.played[-1], audio.played[-2])
 
             for correct in (True, False, True):
                 await pilot.pause(0.22)
-                await pilot.click("#record")
+                if screen.focused.id == "listen":
+                    await pilot.press("down")
+                self.assertEqual(screen.focused.id, "record")
+                await pilot.press("enter")
                 self.assertTrue(audio.recording)
                 await pilot.pause(0.22)
-                await pilot.click("#record")
+                await pilot.press("enter")
                 await screen.workers.wait_for_complete()
                 self.assertEqual(
                     screen.query_one("#next", Button).disabled, not correct,
                     str(screen.query_one("#feedback", Static).render()),
                 )
                 if correct:
-                    await pilot.click("#next")
+                    await pilot.press("right")
+                else:
+                    await pilot.press("down")
+                    self.assertEqual(screen.focused.id, "replay")
+                    await pilot.press("enter")
+                    await screen.workers.wait_for_complete()
+                    self.assertEqual(audio.replayed, [screen.clip])
+                    await pilot.press("up")
 
             self.assertEqual(audio.ipa_calls, [False, True, True])
             self.assertIsInstance(pilot.app.screen.query_one("#lessons"), ListView)

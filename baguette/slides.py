@@ -58,6 +58,18 @@ class SlideView(Vertical):
                             Content(choice.text), id=f"choice-{index}", classes="answer-choice",
                             disabled=not self.heard,
                         )
+                lines = [(u.textFr, u.textPl) for u in slide.utterances or []]
+                if slide.textFr:
+                    lines.append((slide.textFr, slide.textPl))
+                if slide.mode == "respond":
+                    answer = next(choice for choice in slide.choices if choice.id == slide.correctChoiceId)
+                    lines.append((answer.text, answer.textPl))
+                transcript = Static(
+                    "\n\n".join(fr + ("\n" + pl if pl else "") for fr, pl in lines),
+                    id="transcript", markup=False,
+                )
+                transcript.display = False
+                yield transcript
             case Pronunciation() as slide:
                 yield Static(slide.targetFr, classes="slide-title", markup=False)
                 yield Button("Odsłuchaj wzór", id="listen")
@@ -75,8 +87,6 @@ class SlideView(Vertical):
                 )
             else:
                 yield Static(image.altPl, markup=False)
-            if image.credit:
-                yield Static(image.credit, classes="muted", markup=False)
         else:
             back = slide.back
             yield Static(back.fr, classes="slide-title", markup=False)
@@ -93,4 +103,5 @@ class SlideView(Vertical):
                     yield Static(f"Forma w zdaniu · {forms.exampleForm}", markup=False)
             yield Static(back.example.fr, classes="example", markup=False)
             yield Static(back.example.pl, classes="muted", markup=False)
+            yield Button("Odtwórz dźwięk", id="listen")
         yield Button("Odwróć fiszkę", id="flip", variant="primary")

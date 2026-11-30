@@ -1,7 +1,8 @@
 import argparse
+import os
 from pathlib import Path
 
-from .app import Baguette
+from .app import Baguette, in_kitty
 from .audio import prepare_audio
 
 
@@ -16,6 +17,8 @@ def main() -> None:
         except ImportError as error:
             cli.exit(1, f"Brak zależności audio: {error}. Uruchom uv sync --extra audio.\n")
     else:
+        if in_kitty():
+            os.environ.pop("NO_COLOR", None)
         Baguette(root).run()
 
 

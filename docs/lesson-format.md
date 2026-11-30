@@ -67,6 +67,8 @@ Gdy podano `acceptedIpa`, warunkiem zaliczenia jest zgodność rozpoznanych fone
 
 Oba zapisy treści są dostępne w każdym trybie słuchania.
 
+Po poprawnej odpowiedzi aplikacja pokazuje transkrypcję francuską i dostępne tłumaczenia. Przy tworzeniu lekcji dodaj `textPl` obok każdego `textFr` na slajdzie słuchania lub w wypowiedzi dialogu. W trybie `respond` zapisz odpowiedzi do wyboru po francusku i dodaj ich tłumaczenia w `choices[].textPl`. W trybach `recognize` i `respond` każde zatwierdzenie opcji uruchamia jej odsłuch. Jeśli etykieta jest po polsku, dodaj francuską wypowiedź w `choices[].textFr`. Domyślnie TTS czyta `choices[].text`. W trybie `extract` po zaliczeniu ponownie odtwarza się cała wypowiedź lub dialog. Pole `textPl` jest opcjonalne dla zgodności ze starszymi lekcjami.
+
 | Wartość `mode` | Pola do oceny | Przykład |
 | --- | --- | --- |
 | `recognize` | `choices` i `correctChoiceId` | Rozpoznaj znaczenie usłyszanego powitania. |
@@ -135,7 +137,7 @@ Przykład pokazuje wszystkie typy slajdów, kilka notatek i fiszek oraz trzy try
       "mode": "recognize",
       "textFr": "Je voudrais un thé chaud.",
       "promptPl": "Co zamawia klient?",
-      "choices": [{"id": "coffee", "text": "Gorącą kawę"}, {"id": "tea", "text": "Gorącą herbatę"}],
+      "choices": [{"id": "coffee", "text": "Gorącą kawę", "textFr": "Un café chaud."}, {"id": "tea", "text": "Gorącą herbatę", "textFr": "Un thé chaud."}],
       "correctChoiceId": "tea",
       "explanationPl": "Un thé to herbata, a chaud oznacza, że ma być gorąca."
     },

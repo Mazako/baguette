@@ -123,11 +123,14 @@ class Translation(Content):
 class Utterance(Content):
     role: Text
     textFr: Text
+    textPl: Text | None = None
 
 
 class Choice(Content):
     id: Text
     text: Text
+    textFr: Text | None = None
+    textPl: Text | None = None
 
 
 class Listening(Content):
@@ -136,6 +139,7 @@ class Listening(Content):
     promptPl: Text
     mode: Literal["recognize", "extract", "respond"]
     textFr: Text | None = None
+    textPl: Text | None = None
     utterances: Annotated[list[Utterance], Field(min_length=2)] | None = None
     choices: Annotated[list[Choice], Field(min_length=2)] | None = None
     correctChoiceId: Text | None = None
