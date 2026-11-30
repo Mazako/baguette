@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "id": "pierwsze-samogloski",
+  "title": "Pierwsze samogłoski — tu i tout",
+  "objectivePl": "Rozróżniam ze słuchu samogłoski w tu i tout, wymawiam oba słowa i rozpoznaję te dźwięki w nowych słowach.",
+  "slides": [
+    {
+      "id": "usta-i-jezyk",
+      "type": "note",
+      "title": "Jak od polskiego „i” dojść do francuskiego „u”?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "W słowach tu i tout słychać na początku to samo t. O tym, które słowo mówisz, decyduje samogłoska."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Przeciągnij polskie „i”. Trzymaj język z przodu i zaokrąglij wargi jak do „u”. Spróbuj teraz dodać t na początku. Tak powstaje tu.",
+            "Przy zaokrąglonych wargach cofnij język jak do polskiego „u”. Dodaj t na początku. Tak brzmi tout. Kiedy mówisz samo tout, końcowe t jest nieme.",
+            "Na dwóch kolejnych fiszkach odwróć kartę i wybierz „Odtwórz dźwięk”. Posłuchaj najpierw słowa, potem zdania."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fiszka-tu",
+      "type": "flashcard",
+      "front": {
+        "pl": "ty (do jednej osoby, z którą jesteś na ty)",
+        "image": {
+          "path": "media/tu.png",
+          "altPl": "Kobieta stoi w drzwiach i wyciąga rękę w stronę rozmówcy.",
+          "credit": "Ilustracja wygenerowana dla Baguette."
+        }
+      },
+      "back": {
+        "fr": "tu",
+        "partOfSpeech": "other",
+        "example": {
+          "fr": "Tu viens ?",
+          "pl": "Idziesz?"
+        }
+      }
+    },
+    {
+      "id": "fiszka-tout",
+      "type": "flashcard",
+      "front": {
+        "pl": "wszystko",
+        "image": {
+          "path": "media/tout.png",
+          "altPl": "Przy ladzie w piekarni sprzedawczyni podaje klientce torbę z zakupami.",
+          "credit": "Ilustracja wygenerowana dla Baguette."
+        }
+      },
+      "back": {
+        "fr": "tout",
+        "partOfSpeech": "other",
+        "example": {
+          "fr": "C’est tout.",
+          "pl": "To wszystko."
+        }
+      }
+    },
+    {
+      "id": "rozpoznaj-pierwsze",
+      "type": "listening",
+      "mode": "recognize",
+      "promptPl": "Które słowo słyszysz?",
+      "textFr": "tout",
+      "textPl": "wszystko",
+      "choices": [
+        {
+          "id": "tu",
+          "text": "tu",
+          "textFr": "tu"
+        },
+        {
+          "id": "tout",
+          "text": "tout",
+          "textFr": "tout"
+        }
+      ],
+      "correctChoiceId": "tout"
+    },
+    {
+      "id": "rozpoznaj-drugie",
+      "type": "listening",
+      "mode": "recognize",
+      "promptPl": "Które słowo słyszysz?",
+      "textFr": "tu",
+      "textPl": "ty",
+      "choices": [
+        {
+          "id": "tu",
+          "text": "tu",
+          "textFr": "tu"
+        },
+        {
+          "id": "tout",
+          "text": "tout",
+          "textFr": "tout"
+        }
+      ],
+      "correctChoiceId": "tu"
+    },
+    {
+      "id": "powiedz-tu",
+      "type": "pronunciation",
+      "targetFr": "tu",
+      "acceptedIpa": [
+        "ty"
+      ]
+    },
+    {
+      "id": "powiedz-tout",
+      "type": "pronunciation",
+      "targetFr": "tout",
+      "acceptedIpa": [
+        "tu"
+      ]
+    },
+    {
+      "id": "nowe-slowo-a",
+      "type": "listening",
+      "mode": "recognize",
+      "promptPl": "Czy samogłoska w nagraniu brzmi jak w tu czy jak w tout?",
+      "textFr": "du",
+      "textPl": "Np. du pain — trochę chleba.",
+      "choices": [
+        {
+          "id": "tout",
+          "text": "Jak w tout",
+          "textFr": "tout"
+        },
+        {
+          "id": "tu",
+          "text": "Jak w tu",
+          "textFr": "tu"
+        }
+      ],
+      "correctChoiceId": "tu"
+    },
+    {
+      "id": "nowe-slowo-b",
+      "type": "listening",
+      "mode": "recognize",
+      "promptPl": "Czy samogłoska w nagraniu brzmi jak w tu czy jak w tout?",
+      "textFr": "doux",
+      "textPl": "łagodny",
+      "choices": [
+        {
+          "id": "tout",
+          "text": "Jak w tout",
+          "textFr": "tout"
+        },
+        {
+          "id": "tu",
+          "text": "Jak w tu",
+          "textFr": "tu"
+        }
+      ],
+      "correctChoiceId": "tout"
+    }
+  ]
+}

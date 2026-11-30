@@ -2,10 +2,11 @@
 
 Rejestr obejmuje lekcje zatwierdzone i zapisane w `lessons/`. Numery odpowiadają kolejności w [syllabusie](syllabus.md).
 
-Zapisane lekcje z syllabusa: **0 z 29**.
+Zapisane lekcje z syllabusa: **1 z 29**.
 
 | Nr | Moduł | Lekcja | Identyfikator | Plik |
 | --- | --- | --- | --- | --- |
+| 1 | Podstawy wymowy | Pierwsze samogłoski — tu i tout | `pierwsze-samogloski` | [lesson.json](../lessons/01-wymowa/01-pierwsze-samogloski/lesson.json) |
 
 ## Demo poza numeracją kursu
 
