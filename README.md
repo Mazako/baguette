@@ -6,6 +6,70 @@
 
 Po wybraniu lekcji Baguette wczytuje jej slajdy z JSON-a i przygotowuje brakujące nagrania. Podczas ćwiczeń odtwarza je z dysku, a po ukończeniu lekcji zapisuje Twój postęp. Interfejs jest napisany w Pythonie 3.12 z użyciem Textuala.
 
+## Zajrzyj do lekcji
+
+W demonstracyjnej lekcji zamawiasz zupę po francusku. Poniżej możesz przejrzeć wszystkie pięć typów slajdów, w tym trzy warianty słuchania i dwa sposoby sprawdzania wymowy.
+
+### Notatka
+
+Na przykładzie *tu* i *tout* poznajesz różnicę między francuskimi samogłoskami /y/ i /u/. Wskazówki dotyczące ułożenia ust i języka przydadzą Ci się później przy mikrofonie.
+
+![Notatka o wymowie tu i tout z tabelą francuskich przykładów i polskich znaczeń](docs/assets/slajdy/notatka.png)
+
+<details>
+<summary><strong>Fiszka</strong> · przypomnij sobie słowo i odwróć kartę</summary>
+
+Widzisz zdjęcie i słowo „zupa”. Spróbuj podać francuską nazwę razem z rodzajnikiem.
+
+![Przód fiszki ze zdjęciem zupy i przyciskiem odwracania](docs/assets/slajdy/fiszka-przod.png)
+
+Po odwróceniu widzisz *une soupe*, liczbę mnogą *des soupes* i przykład użycia. Przycisk odtwarzania pozwala usłyszeć słowo, a potem całe zamówienie.
+
+![Tył fiszki ze zwrotem Une soupe, s’il vous plaît i jego polskim tłumaczeniem](docs/assets/slajdy/fiszka-tyl.png)
+
+Zdjęcie zupy wykonał THOR, a wykadrował je David Levy. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Soup_Bowl_(cropped).jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+
+</details>
+
+<details>
+<summary><strong>Tłumaczenie</strong> · wpisz odpowiedź po francusku</summary>
+
+Tym razem masz tylko polskie słowo „zupa”. Wpisujesz francuski odpowiednik z rodzajnikiem i zatwierdzasz odpowiedź. Po poprawnym rozwiązaniu usłyszysz *une soupe*.
+
+![Ćwiczenie tłumaczenia z wpisaną odpowiedzią une soupe](docs/assets/slajdy/tlumaczenie.png)
+
+</details>
+
+<details>
+<summary><strong>Słuchanie</strong> · rozpoznaj słowo, wyłap szczegół i odpowiedz rozmówcy</summary>
+
+**Rozpoznaj słowo.** Słyszysz jedno słowo i wybierasz strzałkami między *tu* a *tout*.
+
+![Wybór między tu a tout po odsłuchaniu nagrania](docs/assets/slajdy/sluchanie-rozpoznaj.png)
+
+**Wyłap szczegół.** Słuchasz rozmowy z kelnerem i wpisujesz po polsku, co zamówił klient. Po poprawnej odpowiedzi możesz przeczytać dialog w obu językach.
+
+![Rozwiązane zadanie z odpowiedzią „zupę” i francusko-polską transkrypcją dialogu](docs/assets/slajdy/sluchanie-dialog.png)
+
+**Odpowiedz rozmówcy.** Słuchasz propozycji kelnera i wybierasz kwestię pasującą do tego, co usłyszałeś. Po zatwierdzeniu opcji słyszysz, jak brzmi wybrana odpowiedź.
+
+![Dwie odpowiedzi na propozycję kelnera, jedna o zupie, druga o herbacie](docs/assets/slajdy/sluchanie-odpowiedz.png)
+
+</details>
+
+<details>
+<summary><strong>Wymowa</strong> · nagraj słowo albo całe zdanie</summary>
+
+**Głoski w słowie.** Odsłuchujesz wzór, nagrywasz *tu* i możesz porównać obie wersje na słuch. Aplikacja pokazuje głoski rozpoznane w Twojej próbie.
+
+![Ćwiczenie wymowy słowa tu z rozpoznanym ciągiem głosek ty](docs/assets/slajdy/wymowa-gloski.png)
+
+**Treść wypowiedzi.** Na koniec mówisz *Une soupe, s’il vous plaît*. Aplikacja zapisuje rozpoznane słowa i sprawdza, czy udało Ci się złożyć zamówienie.
+
+![Ćwiczenie mówienia z rozpoznanym zamówieniem Une soupe, s’il vous plaît](docs/assets/slajdy/wymowa-zdanie.png)
+
+</details>
+
 ## Wymagania
 
 Do pełnego kursu potrzebujesz **macOS na Macu z Apple Silicon**, terminala **Kitty**, narzędzia **uv** i mikrofonu. Kitty wyświetla zdjęcia na fiszkach, a lokalne modele mowy korzystają z Apple Silicon.
