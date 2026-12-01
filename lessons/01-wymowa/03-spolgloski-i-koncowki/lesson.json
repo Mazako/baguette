@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "id": "spolgloski-i-koncowki",
+  "title": "Spółgłoski i końcówki — co słychać na końcu słowa?",
+  "objectivePl": "Wymawiam francuskie r w rue i rozpoznaję, czy na końcu słowa słychać spółgłoskę.",
+  "slides": [
+    {
+      "id": "francuskie-r",
+      "type": "note",
+      "title": "Od tu do rue",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Przypomnij sobie samogłoskę w tu. W rue usta układają się do tej samej samogłoski, ale słowo zaczyna się od francuskiego r."
+        },
+        {
+          "type": "text",
+          "text": "Rozluźnij czubek języka przy dolnych zębach. Zbliż tył języka do języczka, zostawiając niewielką szczelinę dla powietrza. Spróbuj łagodnie przejść od tego dźwięku do u w jednej sylabie."
+        }
+      ]
+    },
+    {
+      "id": "fiszka-rue",
+      "type": "flashcard",
+      "front": {
+        "pl": "ulica",
+        "image": {
+          "path": "media/rue.png",
+          "altPl": "Ulica z kawiarnią na rogu.",
+          "credit": "Ilustracja wygenerowana dla Baguette."
+        }
+      },
+      "back": {
+        "fr": "la rue",
+        "partOfSpeech": "noun",
+        "example": {
+          "fr": "Dans ma rue, il y a un café.",
+          "pl": "Na mojej ulicy jest kawiarnia."
+        },
+        "forms": {
+          "plural": "les rues"
+        }
+      }
+    },
+    {
+      "id": "wymow-rue-4",
+      "type": "pronunciation",
+      "targetFr": "rue",
+      "acceptedIpa": [
+        "ʁy"
+      ]
+    },
+    {
+      "id": "fiszka-avec",
+      "type": "flashcard",
+      "front": {
+        "pl": "z (np. z cukrem)",
+        "image": {
+          "path": "media/avec.png",
+          "altPl": "Kostka cukru wpada do filiżanki kawy.",
+          "credit": "Ilustracja wygenerowana dla Baguette."
+        }
+      },
+      "back": {
+        "fr": "avec",
+        "partOfSpeech": "other",
+        "example": {
+          "fr": "Avec du sucre, s’il vous plaît.",
+          "pl": "Z cukrem, proszę."
+        }
+      }
+    },
+    {
+      "id": "fiszka-sac",
+      "type": "flashcard",
+      "front": {
+        "pl": "torba",
+        "image": {
+          "path": "media/sac.png",
+          "altPl": "Torba z uchwytami na krześle.",
+          "credit": "Ilustracja wygenerowana dla Baguette."
+        }
+      },
+      "back": {
+        "fr": "le sac",
+        "partOfSpeech": "noun",
+        "example": {
+          "fr": "C’est mon sac.",
+          "pl": "To moja torba."
+        },
+        "forms": {
+          "plural": "les sacs"
+        }
+      }
+    },
+    {
+      "id": "ostatnia-gloska",
+      "type": "note",
+      "title": "Którą końcówkę słychać?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "W avec i sac zapisana na końcu litera c brzmi jak k. Powiedz sac i zatrzymaj się na k."
+        },
+        {
+          "type": "text",
+          "text": "Petit znaczy „mały”. Gdy mówisz samo petit, kończysz na i. Porównaj un petit sac (mała torba) i une petite rue (mała ulica). W żeńskiej formie petite na końcu słychać t."
+        },
+        {
+          "type": "text",
+          "text": "Grand znaczy „duży”. W samodzielnym grand ostatnim dźwiękiem jest samogłoska nosowa, jak w sans. W żeńskiej formie grande po samogłosce nosowej słychać d. Przykład: une grande maison — duży dom."
+        }
+      ]
+    },
+    {
+      "id": "ostatni-dzwiek-a",
+      "type": "listening",
+      "mode": "recognize",
+      "textFr": "grand",
+      "textPl": "duży",
+      "promptPl": "Co słyszysz na końcu słowa?",
+      "choices": [
+        {
+          "id": "spolgloska",
+          "text": "Spółgłoskę, jak w sac",
+          "textFr": "Sac."
+        },
+        {
+          "id": "samogloska",
+          "text": "Samogłoskę, jak w petit",
+          "textFr": "petit"
+        }
+      ],
+      "correctChoiceId": "samogloska"
+    },
+    {
+      "id": "ostatni-dzwiek-b",
+      "type": "listening",
+      "mode": "recognize",
+      "textFr": "avec",
+      "textPl": "z",
+      "promptPl": "Co słyszysz na końcu słowa?",
+      "choices": [
+        {
+          "id": "spolgloska",
+          "text": "Spółgłoskę, jak w sac",
+          "textFr": "Sac."
+        },
+        {
+          "id": "samogloska",
+          "text": "Samogłoskę, jak w petit",
+          "textFr": "petit"
+        }
+      ],
+      "correctChoiceId": "spolgloska"
+    },
+    {
+      "id": "wymow-avec",
+      "type": "pronunciation",
+      "targetFr": "avec",
+      "acceptedIpa": [
+        "avɛk"
+      ]
+    },
+    {
+      "id": "wymow-sac",
+      "type": "pronunciation",
+      "targetFr": "Sac.",
+      "acceptedIpa": [
+        "sak"
+      ]
+    },
+    {
+      "id": "wymow-petit",
+      "type": "pronunciation",
+      "targetFr": "petit",
+      "acceptedIpa": [
+        "pəti",
+        "pti"
+      ]
+    },
+    {
+      "id": "wymow-grand",
+      "type": "pronunciation",
+      "targetFr": "grand",
+      "acceptedIpa": [
+        "ɡʁɑ̃"
+      ]
+    }
+  ]
+}

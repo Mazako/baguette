@@ -2,11 +2,13 @@
 
 Rejestr obejmuje lekcje zatwierdzone i zapisane w `lessons/`. Numery odpowiadają kolejności w [syllabusie](syllabus.md).
 
-Zapisane lekcje z syllabusa: **1 z 29**.
+Zapisane lekcje z syllabusa: **3 z 29**.
 
 | Nr | Moduł | Lekcja | Identyfikator | Plik |
 | --- | --- | --- | --- | --- |
 | 1 | Podstawy wymowy | Pierwsze samogłoski — tu i tout | `pierwsze-samogloski` | [lesson.json](../lessons/01-wymowa/01-pierwsze-samogloski/lesson.json) |
+| 2 | Podstawy wymowy | Samogłoski nosowe — bon czy bonne? | `samogloski-nosowe` | [lesson.json](../lessons/01-wymowa/02-samogloski-nosowe/lesson.json) |
+| 3 | Podstawy wymowy | Spółgłoski i końcówki — co słychać na końcu słowa? | `spolgloski-i-koncowki` | [lesson.json](../lessons/01-wymowa/03-spolgloski-i-koncowki/lesson.json) |
 
 ## Demo poza numeracją kursu
 

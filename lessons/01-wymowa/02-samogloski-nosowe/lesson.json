@@ -1,0 +1,254 @@
+{
+  "version": 1,
+  "id": "samogloski-nosowe",
+  "title": "Samogłoski nosowe — bon czy bonne?",
+  "objectivePl": "Rozróżniam samogłoski w sans, son i pain. Słyszę i wymawiam różnicę między bon a bonne.",
+  "slides": [
+    {
+      "id": "usta-i-nos",
+      "type": "note",
+      "title": "Jedna samogłoska, dwie drogi dla powietrza",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Przy samogłosce nosowej powietrze płynie jednocześnie przez usta i nos. Na fiszkach posłuchaj końca słów sans, son i pain. W każdym słyszysz inną samogłoskę nosową."
+        },
+        {
+          "type": "text",
+          "text": "Powtórz powoli za nagraniem. Spróbuj przez chwilę przeciągnąć ostatnią samogłoskę. Zakończ na niej, bez dotykania czubkiem języka miejsca za górnymi zębami, jak przy polskim n."
+        }
+      ]
+    },
+    {
+      "id": "fiszka-sans",
+      "type": "flashcard",
+      "front": {
+        "pl": "bez",
+        "image": {
+          "path": "media/sans.png",
+          "altPl": "Przy filiżance kawy klient odmawia dodania cukru.",
+          "credit": "Ilustracja wygenerowana dla Baguette."
+        }
+      },
+      "back": {
+        "fr": "sans",
+        "partOfSpeech": "other",
+        "example": {
+          "fr": "Un café sans sucre, s’il vous plaît.",
+          "pl": "Poproszę kawę bez cukru."
+        }
+      }
+    },
+    {
+      "id": "fiszka-son",
+      "type": "flashcard",
+      "front": {
+        "pl": "dźwięk",
+        "image": {
+          "path": "media/son.png",
+          "altPl": "Dłoń przy pokrętle głośności radia.",
+          "credit": "Ilustracja wygenerowana dla Baguette."
+        }
+      },
+      "back": {
+        "fr": "le son",
+        "partOfSpeech": "noun",
+        "example": {
+          "fr": "Tu peux monter le son ?",
+          "pl": "Możesz podgłośnić?"
+        },
+        "forms": {
+          "plural": "les sons"
+        }
+      }
+    },
+    {
+      "id": "fiszka-pain",
+      "type": "flashcard",
+      "front": {
+        "pl": "chleb",
+        "image": {
+          "path": "media/pain.png",
+          "altPl": "Bagietka i ukrojona kromka na blacie piekarni.",
+          "credit": "Ilustracja wygenerowana dla Baguette."
+        }
+      },
+      "back": {
+        "fr": "le pain",
+        "partOfSpeech": "noun",
+        "example": {
+          "fr": "Je voudrais du pain.",
+          "pl": "Poproszę chleb."
+        },
+        "forms": {
+          "plural": "les pains"
+        }
+      }
+    },
+    {
+      "id": "rozpoznaj-a-2",
+      "type": "listening",
+      "mode": "recognize",
+      "promptPl": "Które słowo słyszysz?",
+      "textFr": "son",
+      "textPl": "dźwięk",
+      "choices": [
+        {
+          "id": "sans",
+          "text": "sans",
+          "textFr": "sans"
+        },
+        {
+          "id": "son",
+          "text": "son",
+          "textFr": "son"
+        }
+      ],
+      "correctChoiceId": "son"
+    },
+    {
+      "id": "rozpoznaj-b-8",
+      "type": "listening",
+      "mode": "recognize",
+      "promptPl": "Które słowo słyszysz?",
+      "textFr": "sans",
+      "textPl": "bez",
+      "choices": [
+        {
+          "id": "sans",
+          "text": "sans",
+          "textFr": "sans"
+        },
+        {
+          "id": "son",
+          "text": "son",
+          "textFr": "son"
+        }
+      ],
+      "correctChoiceId": "sans"
+    },
+    {
+      "id": "nowa-spolgloska-2",
+      "type": "listening",
+      "mode": "recognize",
+      "promptPl": "Które ze znanych Ci słów ma taką samą samogłoskę jak słowo w nagraniu?",
+      "textFr": "Bain !",
+      "textPl": "kąpiel",
+      "choices": [
+        {
+          "id": "son",
+          "text": "son",
+          "textFr": "son"
+        },
+        {
+          "id": "pain",
+          "text": "pain",
+          "textFr": "pain"
+        },
+        {
+          "id": "sans",
+          "text": "sans",
+          "textFr": "sans"
+        }
+      ],
+      "correctChoiceId": "pain"
+    },
+    {
+      "id": "wymow-sans",
+      "type": "pronunciation",
+      "targetFr": "sans",
+      "acceptedIpa": [
+        "sɑ̃"
+      ]
+    },
+    {
+      "id": "wymow-son-2",
+      "type": "pronunciation",
+      "targetFr": "son",
+      "acceptedIpa": [
+        "sɔ̃"
+      ]
+    },
+    {
+      "id": "wymow-pain-4",
+      "type": "pronunciation",
+      "targetFr": "pain",
+      "acceptedIpa": [
+        "pɛ̃"
+      ]
+    },
+    {
+      "id": "dwie-formy",
+      "type": "note",
+      "title": "Bon i bonne — co zmienia się w wymowie?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Un bon café to dobra kawa. Francuskie café jest rodzaju męskiego, więc używasz bon. Powiedz b, a potem samogłoskę nosową. Na tym słowo się kończy."
+        },
+        {
+          "type": "text",
+          "text": "Une bonne soupe to dobra zupa. Soupe jest rodzaju żeńskiego, więc używasz bonne. Tym razem po b słychać ustne, otwarte o, a zaraz po nim wyraźne n. Litery nn oznaczają tu jedną spółgłoskę."
+        }
+      ]
+    },
+    {
+      "id": "rozpoznaj-forme-a",
+      "type": "listening",
+      "mode": "recognize",
+      "promptPl": "Które słowo słyszysz?",
+      "textFr": "Bonne.",
+      "textPl": "dobra",
+      "choices": [
+        {
+          "id": "bonne",
+          "text": "bonne",
+          "textFr": "bonne."
+        },
+        {
+          "id": "bon",
+          "text": "bon",
+          "textFr": "bon"
+        }
+      ],
+      "correctChoiceId": "bonne"
+    },
+    {
+      "id": "rozpoznaj-forme-b-3",
+      "type": "listening",
+      "mode": "recognize",
+      "promptPl": "Które słowo słyszysz?",
+      "textFr": "bon",
+      "textPl": "dobry",
+      "choices": [
+        {
+          "id": "bonne",
+          "text": "bonne",
+          "textFr": "bonne."
+        },
+        {
+          "id": "bon",
+          "text": "bon",
+          "textFr": "bon"
+        }
+      ],
+      "correctChoiceId": "bon"
+    },
+    {
+      "id": "wymow-bon",
+      "type": "pronunciation",
+      "targetFr": "bon",
+      "acceptedIpa": [
+        "bɔ̃"
+      ]
+    },
+    {
+      "id": "wymow-bonne-3",
+      "type": "pronunciation",
+      "targetFr": "Bonne.",
+      "acceptedIpa": [
+        "bɔn"
+      ]
+    }
+  ]
+}
