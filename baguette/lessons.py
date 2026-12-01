@@ -81,6 +81,8 @@ class CardBack(Content):
 
     @model_validator(mode="after")
     def check_forms(self) -> Self:
+        if self.partOfSpeech == "adjective" and (self.forms is None or self.forms.feminine is None):
+            raise ValueError("Fiszka przymiotnika wymaga formy żeńskiej w forms.feminine.")
         allowed = {
             "noun": {"plural"},
             "adjective": {"feminine", "degrees"},

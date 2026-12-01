@@ -94,14 +94,178 @@
       }
     },
     {
-      "id": "ostatnia-gloska",
+      "id": "dpst",
       "type": "note",
-      "title": "Którą końcówkę słychać?",
+      "title": "D, P, S, T na końcu słowa",
       "blocks": [
         {
           "type": "text",
-          "text": "W avec i sac zapisana na końcu litera c brzmi jak k. Powiedz sac i zatrzymaj się na k."
+          "text": "DePoSiTo pomaga zapamiętać cztery litery, które na końcu słowa często są nieme. Powiedz samo słowo i posłuchaj, na którym dźwięku się zatrzymujesz."
         },
+        {
+          "type": "table",
+          "headers": [
+            "Litera",
+            "Słowo",
+            "Ostatni dźwięk"
+          ],
+          "rows": [
+            [
+              "d",
+              "grand (duży), forma żeńska grande",
+              "/ɑ̃/ jak w sans"
+            ],
+            [
+              "p",
+              "trop (za dużo)",
+              "/o/"
+            ],
+            [
+              "s",
+              "sans (bez)",
+              "/ɑ̃/; s słychać na początku"
+            ],
+            [
+              "t",
+              "petit (mały), forma żeńska petite",
+              "/i/"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "text": "W znanych Ci avec i sac końcowe c oznacza słyszalne /k/."
+        }
+      ]
+    },
+    {
+      "id": "fiszka-grand",
+      "type": "flashcard",
+      "front": {
+        "pl": "duży",
+        "image": {
+          "path": "media/grand.jpg",
+          "altPl": "Duża torba obok krzesła.",
+          "credit": "Ilustracja wygenerowana dla Baguette."
+        }
+      },
+      "back": {
+        "fr": "grand",
+        "partOfSpeech": "adjective",
+        "example": {
+          "fr": "Mon sac est grand.",
+          "pl": "Moja torba jest duża."
+        },
+        "forms": {
+          "feminine": "grande",
+          "degrees": {
+            "comparative": "plus grand",
+            "superlative": "le plus grand"
+          }
+        }
+      }
+    },
+    {
+      "id": "fiszka-trop",
+      "type": "flashcard",
+      "front": {
+        "pl": "za dużo",
+        "image": {
+          "path": "media/trop.jpg",
+          "altPl": "Kawa przelewa się z filiżanki.",
+          "credit": "Ilustracja wygenerowana dla Baguette."
+        }
+      },
+      "back": {
+        "fr": "trop",
+        "partOfSpeech": "adverb",
+        "example": {
+          "fr": "C’est trop !",
+          "pl": "To za dużo!"
+        }
+      }
+    },
+    {
+      "id": "fiszka-sans",
+      "type": "flashcard",
+      "front": {
+        "pl": "bez",
+        "image": {
+          "path": "media/sans.png",
+          "altPl": "Przy filiżance kawy klient odmawia dodania cukru.",
+          "credit": "Ilustracja wygenerowana dla Baguette."
+        }
+      },
+      "back": {
+        "fr": "sans",
+        "partOfSpeech": "other",
+        "example": {
+          "fr": "Un café sans sucre, s’il vous plaît.",
+          "pl": "Poproszę kawę bez cukru."
+        }
+      }
+    },
+    {
+      "id": "fiszka-petit",
+      "type": "flashcard",
+      "front": {
+        "pl": "mały",
+        "image": {
+          "path": "media/petit.jpg",
+          "altPl": "Mała torba obok krzesła.",
+          "credit": "Ilustracja wygenerowana dla Baguette."
+        }
+      },
+      "back": {
+        "fr": "petit",
+        "partOfSpeech": "adjective",
+        "example": {
+          "fr": "Mon sac est petit.",
+          "pl": "Moja torba jest mała."
+        },
+        "forms": {
+          "feminine": "petite",
+          "degrees": {
+            "comparative": "plus petit",
+            "superlative": "le plus petit"
+          }
+        }
+      }
+    },
+    {
+      "id": "ostatni-dzwiek-trop",
+      "type": "listening",
+      "mode": "recognize",
+      "textFr": "trop",
+      "textPl": "za dużo",
+      "promptPl": "Co słyszysz na końcu słowa?",
+      "choices": [
+        {
+          "id": "spolgloska",
+          "text": "Spółgłoskę, jak w sac",
+          "textFr": "Sac."
+        },
+        {
+          "id": "samogloska",
+          "text": "Samogłoskę, jak w petit",
+          "textFr": "petit"
+        }
+      ],
+      "correctChoiceId": "samogloska"
+    },
+    {
+      "id": "wymow-trop",
+      "type": "pronunciation",
+      "targetFr": "trop",
+      "acceptedIpa": [
+        "tʁo"
+      ]
+    },
+    {
+      "id": "ostatnia-gloska",
+      "type": "note",
+      "title": "Co słyszysz w petite i grande?",
+      "blocks": [
         {
           "type": "text",
           "text": "Petit znaczy „mały”. Gdy mówisz samo petit, kończysz na i. Porównaj un petit sac (mała torba) i une petite rue (mała ulica). W żeńskiej formie petite na końcu słychać t."

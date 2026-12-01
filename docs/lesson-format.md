@@ -34,12 +34,12 @@ Zawiera `title` oraz niepustą tablicę `blocks`. Bloki pojawiają się w podane
 - `back.fr` to francuskie słowo lub zwrot. Rzeczowniki zapisujemy z rodzajnikiem, np. `un café`.
 - `back.partOfSpeech` określa rodzaj hasła. Wartości to `noun`, `adjective`, `verb`, `adverb`, `expression` lub `other`.
 - `back.example.fr` i `back.example.pl` zawierają obowiązkowy przykład użycia w codziennej sytuacji i jego polskie tłumaczenie.
-- `back.forms` jest opcjonalnym obiektem z dodatkowymi formami. Odwrotna strona pokazuje wszystkie podane formy.
+- `back.forms` jest wymagane dla przymiotników i opcjonalne dla pozostałych haseł. Odwrotna strona pokazuje wszystkie podane formy.
 
 | Rodzaj hasła | Dopuszczalne pola w `back.forms` |
 | --- | --- |
 | `noun` | `plural`, np. `des cafés`. |
-| `adjective` | `feminine` i `degrees`. Obiekt `degrees` zawiera `comparative` i `superlative`, np. `plus chaud` i `le plus chaud`. |
+| `adjective` | Podaj formę męską w `back.fr` i obowiązkową formę żeńską w `feminine`, np. `grand` → `grande`. Przy identycznej pisowni powtórz hasło, np. `rouge` → `rouge`. Możesz też podać `degrees`. Obiekt `degrees` zawiera `comparative` i `superlative`, np. `plus chaud` i `le plus chaud`. |
 | `verb` | `exampleForm` z odmienioną formą używaną w zdaniu. Bezokolicznik podajemy w `back.fr`. |
 
 **Stopniowanie jest dostępne od pierwszej fiszki z przymiotnikiem.** Dodajemy je, gdy dany przymiotnik naturalnie się stopniuje. Formy nieregularne można wpisać wprost, np. `bon` → `meilleur` → `le meilleur`. W ćwiczeniach sprawdzamy formy wskazane przez konkretne zadanie.

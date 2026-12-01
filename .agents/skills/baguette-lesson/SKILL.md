@@ -16,7 +16,7 @@ Odszukaj katalog projektu zawierający `docs/syllabus.md`. Przeczytaj syllabus, 
 ## Lekcja i druga recenzja
 
 1. Opracuj JSON zgodny z aktualnym formatem i przygotuj materiały w katalogu tymczasowym. Zweryfikuj online przydatne źródła. Ilustracje możesz wygenerować lub dobrać z sieci na licencji pozwalającej na użycie w kursie. Przy cudzym materiale zapisz wymagane informacje o autorze, źródle i licencji w `credit`. Podaj źródła przy podsumowaniu roboczej lekcji.
-2. Stosuj `textFr` lub `utterances` w słuchaniu zgodnie z formatem. W zadaniach mówionych stosuj `acceptedIpa` wyłącznie dla wybranych krótkich prób z modułu „Podstawy wymowy”.
+2. Przy pierwszym wprowadzeniu przymiotnika pokaż formę męską i żeńską. Na każdej fiszce przymiotnikowej wypełnij `back.forms.feminine`, również gdy obie formy mają identyczną pisownię. Stosuj `textFr` lub `utterances` w słuchaniu zgodnie z formatem. W zadaniach mówionych stosuj `acceptedIpa` wyłącznie dla wybranych krótkich prób z modułu „Podstawy wymowy”.
 3. Przekaż drugiemu recenzentowi, również w nowym kontekście, uzgodniony plan, JSON, materiały i źródła. Poproś o sprawdzenie poprawności francuskiego, tłumaczeń, naturalności przykładów, wariantów odpowiedzi, poprawności wzorców IPA, jeśli występują, oraz tego, czy zadania ze słuchu wymagają odsłuchu. Popraw merytoryczne problemy ustalone w recenzji. Sprawdź parsowanie JSON-a, zgodność pól z formatem, unikalność identyfikatorów, klucz odpowiedzi i istnienie plików zasobów.
 4. Przedstaw wersję gotową do zapisu i poczekaj na akceptację użytkownika dla tej wersji. Po zmianie wpływającej na treść lub odpowiedzi ponów właściwą recenzję i przedstaw zaktualizowaną wersję do akceptacji.
 
