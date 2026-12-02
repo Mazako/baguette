@@ -1,18 +1,34 @@
 from rich.text import Text
 from textual.app import ComposeResult
-from textual.content import Content
 from textual.containers import Vertical
-from textual.filter import LineFilter
+from textual.content import Content
 from textual.widgets import Button, DataTable, Input, Static
-from textual_image.renderable.tgp import Image as KittyRenderable
-from textual_image.widget import TGPImage
 
-from .lessons import CourseEntry, Flashcard, ListBlock, Listening, Note, Pronunciation, Slide, TableBlock, Translation
+from .lessons import (
+    CourseEntry,
+    Flashcard,
+    ListBlock,
+    Listening,
+    Note,
+    Pronunciation,
+    Slide,
+    TableBlock,
+    Translation,
+)
 
 
-class CardImage(TGPImage, Renderable=KittyRenderable):
-    def get_line_filters(self) -> tuple[LineFilter, ...]:
-        return ()
+def flashcard_front(entry: CourseEntry, slide: Flashcard, kitty: bool) -> ComposeResult:
+    image = slide.front.image
+    yield Static(slide.front.pl, classes="slide-title", markup=False)
+    if kitty:
+        from .card_image import CardImage
+
+        yield CardImage(
+            entry.image_path(image), id="card-image",
+            on_error=lambda _: Static(image.altPl, markup=False),
+        )
+    else:
+        yield Static(image.altPl, markup=False)
 
 
 class SlideView(Vertical):
@@ -62,7 +78,7 @@ class SlideView(Vertical):
                 if slide.textFr:
                     lines.append((slide.textFr, slide.textPl))
                 if slide.mode == "respond":
-                    answer = next(choice for choice in slide.choices if choice.id == slide.correctChoiceId)
+                    answer = next(choice for choice in slide.choices or [] if choice.id == slide.correctChoiceId)
                     lines.append((answer.text, answer.textPl))
                 transcript = Static(
                     "\n\n".join(fr + ("\n" + pl if pl else "") for fr, pl in lines),
@@ -78,15 +94,7 @@ class SlideView(Vertical):
 
     def flashcard(self, slide: Flashcard) -> ComposeResult:
         if not self.flipped:
-            image = slide.front.image
-            yield Static(slide.front.pl, classes="slide-title", markup=False)
-            if self.kitty:
-                yield CardImage(
-                    self.entry.image_path(image), id="card-image",
-                    on_error=lambda error: Static(image.altPl, markup=False),
-                )
-            else:
-                yield Static(image.altPl, markup=False)
+            yield from flashcard_front(self.entry, slide, self.kitty)
         else:
             back = slide.back
             yield Static(back.fr, classes="slide-title", markup=False)

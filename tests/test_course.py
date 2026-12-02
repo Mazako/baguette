@@ -2,7 +2,7 @@ import json
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from PIL import Image
 from textual.widgets import Button, Input, ListView, Static
@@ -40,7 +40,7 @@ class FakeAudio:
 
     def stop_recording(self):
         self.recording = False
-        return Clip([], 16000)
+        return Mock(spec=Clip)
 
     def cancel_recording(self):
         self.recording = False
@@ -199,6 +199,63 @@ class CourseTests(unittest.IsolatedAsyncioTestCase):
 
             self.assertEqual(audio.ipa_calls, [False, True, True])
             self.assertIsInstance(pilot.app.screen.query_one("#lessons"), ListView)
+
+    async def test_flashcard_mode_uses_cards_from_each_lesson(self):
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            path, document = create_lesson(root)
+            other = path.parent.with_name("02-powtorka")
+            other.mkdir()
+            (other / "cup.png").write_bytes((path.parent / "cup.png").read_bytes())
+            document["id"] = "powtorka"
+            (other / "lesson.json").write_text(json.dumps(document))
+            audio = FakeAudio()
+            async with Baguette(root, audio=audio, kitty=False).run_test() as pilot:
+                await pilot.press("down", "down", "enter")
+                screen = pilot.app.screen
+                self.assertEqual(screen.session.title, "Tryb fiszek")
+                for source in (path.parent, other):
+                    self.assertEqual(screen.entry.image_path(screen.slide.front.image), (source / "cup.png").resolve())
+                    self.assertFalse(screen.can_advance())
+                    await pilot.press("enter")
+                    await pilot.click("#listen")
+                    await screen.workers.wait_for_complete()
+                    await pilot.press("right")
+                self.assertEqual(len(audio.played), 2)
+                self.assertIsInstance(pilot.app.screen.query_one("#lessons"), ListView)
+                self.assertFalse((root / "data.json").exists())
+
+    async def test_flashcard_game_retries_and_counts_only_mastered_cards(self):
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            path, document = create_lesson(root)
+            other = path.parent.with_name("02-herbata")
+            other.mkdir()
+            (other / "cup.png").write_bytes((path.parent / "cup.png").read_bytes())
+            card = document["slides"][1]
+            card["front"]["pl"] = "herbata"
+            card["back"]["fr"] = "un thé"
+            (other / "lesson.json").write_text(json.dumps(document | {"id": "herbata", "slides": [card]}))
+            async with Baguette(root, kitty=False).run_test() as pilot:
+                with patch("baguette.screens.flashcard_game.shuffle", side_effect=list.reverse) as shuffle_deck:
+                    await pilot.press("down", "down", "down", "enter")
+                    shuffle_deck.assert_called_once()
+                screen = pilot.app.screen
+                for prompt, progress, answer in [
+                    ("herbata", "0 / 2", "błąd"),
+                    ("kawa", "0 / 2", " UN CAFÉ! "),
+                    ("herbata", "1 / 2", "un thé"),
+                ]:
+                    self.assertIn(prompt, str(screen.query_one(".slide-title", Static).render()))
+                    self.assertIn(progress, str(screen.query_one("#position", Static).render()))
+                    self.assertIsInstance(screen.focused, Input)
+                    screen.focused.value = answer
+                    await pilot.press("enter")
+                    self.assertEqual(screen.query_one("#feedback").has_class("error"), answer == "błąd")
+                self.assertIn("2 / 2", str(screen.query_one("#position", Static).render()))
+                await pilot.press("enter")
+                self.assertIsInstance(pilot.app.screen.query_one("#lessons"), ListView)
+                self.assertFalse((root / "data.json").exists())
 
     def test_invalid_lesson_does_not_hide_the_valid_one(self):
         with TemporaryDirectory() as temporary:

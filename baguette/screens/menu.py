@@ -1,0 +1,62 @@
+from itertools import groupby
+from typing import ClassVar
+
+from textual import getters, on
+from textual.app import ComposeResult
+from textual.binding import Binding, BindingType
+from textual.containers import VerticalScroll
+from textual.screen import Screen
+from textual.widgets import Footer, ListItem, ListView, Static
+
+from ..app import Baguette
+from ..banner import CourseBanner
+from .flashcard_game import FlashcardGame
+from .lesson_item import LessonItem
+from .loading import LoadingScreen
+from .study_session import StudySession, course_flashcards
+
+
+class MenuScreen(Screen):
+    app = getters.app(Baguette)
+    BINDINGS: ClassVar[list[BindingType]] = [Binding("q", "app.quit", "Wyjdź")]
+
+    def compose(self) -> ComposeResult:
+        yield CourseBanner(id="wordmark")
+        yield Static("Francuski od zera do A1", id="subtitle")
+        entries = self.app.entries
+        if entries:
+            items = []
+            for module, group in groupby(entries, key=lambda entry: entry.module):
+                items.append(ListItem(Static(module, classes="module-label", markup=False), disabled=True))
+                items.extend(LessonItem(entry, entry.lesson.id in self.app.completed) for entry in group)
+            self.flashcards = course_flashcards(entries)
+            if self.flashcards:
+                items.append(ListItem(Static("Tryb fiszek"), id="flashcards-mode"))
+                items.append(ListItem(Static("Gra w fiszki"), id="flashcard-game"))
+            lessons = ListView(*items, id="lessons")
+            lessons.border_title = "Lekcje"
+            yield lessons
+        else:
+            yield Static(
+                "Brak zapisanych lekcji. Zatwierdzone lekcje z katalogu lessons/ pojawią się tutaj.",
+                id="empty",
+            )
+        if self.app.errors:
+            with VerticalScroll(id="menu-errors"):
+                for error in self.app.errors:
+                    yield Static(error, classes="error", markup=False)
+        yield Footer()
+
+    @on(ListView.Selected)
+    def open_lesson(self, event: ListView.Selected) -> None:
+        if isinstance(event.item, LessonItem):
+            self.app.push_screen(LoadingScreen(StudySession.from_lesson(event.item.entry)))
+        elif event.item.id == "flashcards-mode":
+            session = StudySession("Tryb fiszek", "Powtórz fiszki ze wszystkich lekcji.", list(self.flashcards))
+            self.app.push_screen(LoadingScreen(session))
+        elif event.item.id == "flashcard-game":
+            self.app.push_screen(FlashcardGame(self.flashcards))
+
+    def on_screen_resume(self) -> None:
+        for item in self.query(LessonItem):
+            item.refresh_status(item.entry.lesson.id in self.app.completed)

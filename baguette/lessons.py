@@ -2,7 +2,14 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Annotated, Literal, Self
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, ValidationError, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    ValidationError,
+    model_validator,
+)
 
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 Texts = Annotated[list[Text], Field(min_length=1)]
@@ -223,9 +230,8 @@ def discover_lessons(directory: Path) -> tuple[list[CourseEntry], list[str]]:
             for slide in lesson.slides:
                 if isinstance(slide, Flashcard):
                     entry.image_path(slide.front.image)
-                if isinstance(slide, Pronunciation) and slide.acceptedIpa:
-                    if order_key(path.parent.parent)[0] != 1:
-                        raise ValueError(f"{slide.id}: acceptedIpa jest dostępne tylko w module 1.")
+                if isinstance(slide, Pronunciation) and slide.acceptedIpa and order_key(path.parent.parent)[0] != 1:
+                    raise ValueError(f"{slide.id}: acceptedIpa jest dostępne tylko w module 1.")
             if lesson.id in entries:
                 raise ValueError(f"Identyfikator lekcji {lesson.id!r} jest już używany.")
             entries[lesson.id] = entry

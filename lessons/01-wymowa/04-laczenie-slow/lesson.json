@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "id": "laczenie-slow",
+  "title": "Łączenie słów — les amis i vous avez",
+  "objectivePl": "Słyszę i wymawiam z na styku wyrazów w les amis i vous avez.",
+  "slides": [
+    {
+      "id": "z-miedzy-slowami",
+      "type": "note",
+      "title": "Kiedy s brzmi jak z?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Gdy mówisz samo « les », końcowe s jest nieme. « Amis » zaczyna się od samogłoski a. Gdy połączysz oba słowa w « les amis » (przyjaciele), s brzmi jak /z/, jak w polskim „zamek”. Powiedz oba słowa płynnie. Dźwięk /z/ zaczyna sylabę « za ». W tym połączeniu /z/ wymawiasz za każdym razem."
+        },
+        {
+          "type": "text",
+          "text": "Porównaj « les sacs » (torby). Po « les » słyszysz /s/, jak w polskim « sok ». To początkowe s słowa « sacs »."
+        },
+        {
+          "type": "text",
+          "text": "W próbach mówienia użyj „Odsłuchaj wzór” i „Odsłuchaj swoją próbę”. Aplikacja sprawdzi, jakie słowa rozpoznała. Posłuchaj obu nagrań i samodzielnie sprawdź, czy między słowami słychać /z/."
+        }
+      ]
+    },
+    {
+      "id": "fiszka-les",
+      "type": "flashcard",
+      "front": {
+        "pl": "rodzajnik określony liczby mnogiej",
+        "image": {
+          "path": "media/les.jpg",
+          "altPl": "Walizka, torba i plecak stoją obok siebie."
+        }
+      },
+      "back": {
+        "fr": "les",
+        "partOfSpeech": "other",
+        "example": {
+          "fr": "Les sacs ?",
+          "pl": "A te torby? (Ktoś przypomina o torbach, o których już rozmawiacie.)"
+        }
+      }
+    },
+    {
+      "id": "fiszka-ami",
+      "type": "flashcard",
+      "front": {
+        "pl": "przyjaciel, kolega",
+        "image": {
+          "path": "media/ami.jpg",
+          "altPl": "Dwaj przyjaciele śmieją się na ławce."
+        }
+      },
+      "back": {
+        "fr": "un ami",
+        "partOfSpeech": "noun",
+        "forms": {
+          "plural": "les amis"
+        },
+        "example": {
+          "fr": "Les amis !",
+          "pl": "Słuchajcie! (Zawołanie do grupy przyjaciół.)"
+        }
+      }
+    },
+    {
+      "id": "uslysz-les-sacs",
+      "type": "listening",
+      "mode": "extract",
+      "promptPl": "Czy zaraz po « les » słyszysz /z/? Wpisz „z” lub „brak”.",
+      "textFr": "Avec les sacs.",
+      "textPl": "Z torbami.",
+      "answers": [
+        "brak"
+      ],
+      "explanationPl": "Odsłuchaj jeszcze raz i skup się na pierwszym dźwięku po « les »."
+    },
+    {
+      "id": "uslysz-les-amis",
+      "type": "listening",
+      "mode": "extract",
+      "promptPl": "Czy zaraz po « les » słyszysz /z/? Wpisz „z” lub „brak”.",
+      "textFr": "Avec les amis.",
+      "textPl": "Z przyjaciółmi.",
+      "answers": [
+        "z"
+      ],
+      "explanationPl": "Odsłuchaj jeszcze raz i skup się na pierwszym dźwięku po « les »."
+    },
+    {
+      "id": "powiedz-les-amis",
+      "type": "pronunciation",
+      "targetFr": "les amis"
+    },
+    {
+      "id": "polacz-vous-avez",
+      "type": "note",
+      "title": "Jak połączyć vous i avez?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Samo « vous » kończy się głoską taką jak polskie u. « Avez » zaczyna się od samogłoski a. W « vous avez » (macie, ma pan lub pani) końcowe s brzmi jak /z/ i zaczyna sylabę « za ». Powiedz oba słowa płynnie, podobnie jak w « les amis ». Tu też wymawiasz /z/ za każdym razem."
+        }
+      ]
+    },
+    {
+      "id": "fiszka-vous",
+      "type": "flashcard",
+      "front": {
+        "pl": "wy, grzecznościowo też pan, pani lub państwo",
+        "image": {
+          "path": "media/vous.jpg",
+          "altPl": "Podróżny zwraca się do dwóch stojących przed nim osób."
+        }
+      },
+      "back": {
+        "fr": "vous",
+        "partOfSpeech": "other",
+        "example": {
+          "fr": "Vous avez le sac ?",
+          "pl": "Ma pan/pani tę torbę?"
+        }
+      }
+    },
+    {
+      "id": "fiszka-avoir",
+      "type": "flashcard",
+      "front": {
+        "pl": "mieć",
+        "image": {
+          "path": "media/avoir.jpg",
+          "altPl": "Podróżna trzyma przed sobą swoją torbę."
+        }
+      },
+      "back": {
+        "fr": "avoir",
+        "partOfSpeech": "verb",
+        "forms": {
+          "exampleForm": "vous avez"
+        },
+        "example": {
+          "fr": "Vous avez du pain ?",
+          "pl": "Czy mają państwo chleb? (Pytanie w piekarni.)"
+        }
+      }
+    },
+    {
+      "id": "regula-laczenia",
+      "type": "note",
+      "title": "Reguła łączenia wyrazów",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Przy łączeniu wyrazów zwykle niema spółgłoska na końcu pierwszego wyrazu staje się słyszalna. Wymawiasz ją razem z początkową samogłoską drugiego wyrazu, w jednej sylabie."
+        },
+        {
+          "type": "text",
+          "text": "W tej lekcji ćwiczysz dwa przypadki. Gdy drugi wyraz zaczyna się od samogłoski, łączenie jest w nich obowiązkowe, a końcowe s wymawiasz jako /z/."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Rodzajnik « les » + rzeczownik. W « les amis » słychać /z/ na początku sylaby « za ».",
+            "Zaimek « vous » + czasownik. W « vous avez » też słychać /z/ na początku sylaby « za »."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Przed spółgłoską końcowe s w « les » pozostaje nieme. W « les sacs » słyszysz początkowe /s/ słowa « sacs ». W wyrazach z początkowym h możliwość łączenia zależy od wyrazu."
+        }
+      ]
+    },
+    {
+      "id": "policz-z-torby",
+      "type": "listening",
+      "mode": "extract",
+      "promptPl": "Ile razy na styku słów słyszysz /z/? Wpisz cyfrę.",
+      "textFr": "Vous avez les sacs ?",
+      "textPl": "Macie te torby?",
+      "answers": [
+        "1"
+      ],
+      "explanationPl": "Powtórz odsłuch i skup się na dźwiękach tuż po « vous » i « les »."
+    },
+    {
+      "id": "policz-z-przyjaciele",
+      "type": "listening",
+      "mode": "extract",
+      "promptPl": "Ile razy na styku słów słyszysz /z/? Wpisz cyfrę.",
+      "textFr": "Les amis, vous avez le sac ?",
+      "textPl": "Słuchajcie, macie tę torbę?",
+      "answers": [
+        "2"
+      ],
+      "explanationPl": "Powtórz odsłuch i skup się na dźwiękach tuż po « vous » i « les »."
+    },
+    {
+      "id": "powiedz-vous-avez",
+      "type": "pronunciation",
+      "targetFr": "vous avez"
+    }
+  ]
+}

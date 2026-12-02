@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+import json
+import wave
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from hashlib import sha256
@@ -5,8 +9,14 @@ from math import gcd
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from threading import Event, RLock
-import json
-import wave
+from typing import TYPE_CHECKING, cast
+
+if TYPE_CHECKING:
+    import numpy as np
+    from mlx_audio.stt.models.whisper import Model as WhisperModel
+    from mlx_audio.stt.models.whisper.whisper import STTOutput
+    from mlx_audio.tts.models.qwen3_tts import Model as QwenModel
+    from numpy.typing import NDArray
 
 MODELS = {
     "voice-design": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
@@ -18,7 +28,10 @@ MODELS = {
 VOICES = {
     "camille": "A native metropolitan French female speaker, clear and calm, medium pitch.",
     "luc": "A native metropolitan French male speaker, warm, low voice, clear articulation.",
-    "nora": "A native metropolitan French female speaker, bright light voice, moderate pace.",
+    "claire": (
+        "A mature native metropolitan French woman with a low alto speaking voice, "
+        "warm, rounded resonance, relaxed delivery and clear conversational articulation."
+    ),
     "hugo": "A native metropolitan French male speaker, lighter timbre, clear conversational speech.",
 }
 
@@ -31,10 +44,10 @@ class AudioError(RuntimeError):
 
 @dataclass(frozen=True)
 class Clip:
-    samples: object
+    samples: NDArray[np.float32]
     rate: int
 
-    def at_rate(self, rate: int) -> object:
+    def at_rate(self, rate: int) -> NDArray[np.float32]:
         if self.rate == rate:
             return self.samples
 
@@ -147,7 +160,7 @@ class Audio:
         from mlx_audio.tts.utils import load_model
 
         if self._tts is None:
-            self._tts = load_model(self._model_path("tts"))
+            self._tts = cast("QwenModel", load_model(self._model_path("tts")))
         results = self._tts.generate(
             text=text, lang_code="french", ref_audio=str(reference), ref_text=VOICE_TEXT
         )
@@ -174,9 +187,9 @@ class Audio:
         from mlx_audio.stt.utils import load_model
 
         if self._whisper is None:
-            self._whisper = load_model(self._model_path("whisper"))
-        result = self._whisper.generate(samples, language="fr", task="transcribe", temperature=0.0)
-        return result.text.strip()
+            self._whisper = cast("WhisperModel", load_model(self._model_path("whisper")))
+        result = self._whisper.generate(samples, language="fr", task="transcribe", temperature=0.0, stream=False)
+        return cast("STTOutput", result).text.strip()
 
 
 def collect_audio(results) -> Clip:
@@ -194,7 +207,8 @@ def read_wave(path: Path) -> Clip:
 
     with wave.open(str(path)) as file:
         rate = file.getframerate()
-        samples = np.frombuffer(file.readframes(file.getnframes()), dtype="<i2").astype("float32") / 32768
+        samples = np.frombuffer(file.readframes(file.getnframes()), dtype="<i2").astype(np.float32)
+        samples /= 32768
     return Clip(samples, rate)
 
 
@@ -232,7 +246,7 @@ def prepare_audio(directory: Path, report: Callable[[str], None] = print) -> Non
         if reference.exists():
             continue
         if designer is None:
-            designer = load_model(directory / "models" / "voice-design")
+            designer = cast("QwenModel", load_model(directory / "models" / "voice-design"))
         report(f"Tworzenie lokalnego głosu {voice}…")
         results = designer.generate_voice_design(VOICE_TEXT, instruct=instruction, language="french")
         write_wave(reference, collect_audio(results))

@@ -7,7 +7,6 @@ from textual.app import App
 from .audio import Audio
 from .lessons import discover_lessons
 from .progress import Progress
-from .screens import MenuScreen
 
 
 def in_kitty() -> bool:
@@ -32,6 +31,8 @@ class Baguette(App[None]):
         self.kitty = in_kitty() if kitty is None else kitty
 
     def on_mount(self) -> None:
+        from .screens.menu import MenuScreen
+
         self.push_screen(MenuScreen())
 
     def on_unmount(self) -> None:

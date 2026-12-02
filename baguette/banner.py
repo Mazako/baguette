@@ -3,7 +3,6 @@ from math import sin
 from rich.text import Text
 from textual.widget import Widget
 
-
 LETTERS = {
     "B": ("███ ", "█  █", "███ ", "█  █", "███ "),
     "A": (" ██ ", "█  █", "████", "█  █", "█  █"),

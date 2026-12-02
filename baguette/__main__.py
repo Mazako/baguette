@@ -18,6 +18,9 @@ def main() -> None:
             cli.exit(1, f"Brak zależności audio: {error}. Uruchom uv sync --extra audio.\n")
     else:
         if in_kitty():
+            from textual_image.widget import get_cell_size
+
+            get_cell_size()
             os.environ.pop("NO_COLOR", None)
         Baguette(root).run()
 

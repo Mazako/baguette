@@ -91,7 +91,7 @@ Konfiguracja pobiera kilka GB wag i generuje próbki głosów w `.baguette/`. Po
 
 | Model | Rola w Baguette |
 | --- | --- |
-| [Qwen3-TTS 1.7B VoiceDesign · 8-bit](https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit) | Podczas konfiguracji tworzy z opisów cztery francuskie głosy: Camille, Luc, Nora i Hugo. |
+| [Qwen3-TTS 1.7B VoiceDesign · 8-bit](https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit) | Podczas konfiguracji tworzy z opisów cztery francuskie głosy: Camille, Luc, Claire i Hugo. |
 | [Qwen3-TTS 1.7B Base · 8-bit](https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit) | Na podstawie tekstu i próbki wybranego głosu nagrywa słowa, przykłady i dialogi. Każdy rozmówca zachowuje swój głos w obrębie dialogu. |
 | [Whisper large-v3-turbo · FP16](https://huggingface.co/mlx-community/whisper-large-v3-turbo-asr-fp16) | Zapisuje Twoją wypowiedź po francusku. Aplikacja porównuje transkrypcję z odpowiedziami dopuszczonymi w lekcji. |
 | [wav2vec2 French Phonemizer v2 · CNAM](https://huggingface.co/Cnam-LMSSC/wav2vec2-french-phonemizer-v2) | W wybranych ćwiczeniach wymowy rozpoznaje głoski z nagrania. Gdy mówisz *tu*, aplikacja sprawdza, czy model rozpoznał /ty/. |
