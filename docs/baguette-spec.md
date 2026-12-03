@@ -48,7 +48,7 @@ Synteza, rozpoznawanie i ocena wymowy działają wyłącznie lokalnie na Macu. W
 
 Tekst do syntezy pochodzi z `textFr`, kolejnych wypowiedzi dialogu albo `targetFr`. Głosy zmieniają się między zadaniami. W dialogu każda rola zachowuje swój głos, a różne role mają różne głosy. Model i głosy definiuje konfiguracja aplikacji. Wygenerowany dźwięk zapisujemy w lokalnej pamięci podręcznej zależnie od modelu, głosu, tekstu i tempa.
 
-**STT.** Docelowy sprzęt to MacBook Air z Apple M4 i 24 GB pamięci. Do rozpoznawania wypowiedzi używamy lokalnego Whisper **`large-v3-turbo` przez `mlx-audio`**. Model dostaje nagranie i informację, że ma transkrybować po francusku. Oczekiwany zwrot służy dopiero aplikacji do porównania wyniku. [OpenAI – warianty Whisper](https://github.com/openai/whisper/blob/main/model-card.md) · [MLX Audio – użycie Whispera](https://github.com/Neywa-Labs/mlx-audio/blob/main/docs/getting-started/quickstart-python.md#whisper)
+**STT.** Docelowy sprzęt to MacBook Air z Apple M4 i 24 GB pamięci. Lekcje i STT freestyle używają lokalnego Qwen3-ASR-1.7B w wersji 8-bit przez `mlx-audio`. Model dostaje nagranie i informację o języku francuskim. W lekcji aplikacja porównuje wynik z dopuszczonymi odpowiedziami. [Model MLX](https://huggingface.co/mlx-community/Qwen3-ASR-1.7B-8bit)
 
 Uczeń sam rozpoczyna i kończy nagranie. Podczas syntezy, odtwarzania i rozpoznawania TUI pokazuje aktualny stan i pozwala przerwać operację lub wrócić do menu.
 
@@ -64,7 +64,7 @@ flowchart TD
     A --> C["Uczeń nagrywa wypowiedź"]
     C --> D{"Czy slajd ma acceptedIpa?"}
     D -->|"Tak"| E["Lokalny model CNAM rozpoznaje głoski"]
-    D -->|"Nie"| F["Lokalny Whisper rozpoznaje tekst"]
+    D -->|"Nie"| F["Qwen3-ASR rozpoznaje tekst"]
     E --> G{"Czy wynik pasuje do wzorca?"}
     F --> G
     G -->|"Tak"| H["Zaliczone"]

@@ -107,7 +107,7 @@ class SttFreestyle(FreestyleScreen):
             feedback.update(f"Błąd mikrofonu: {error}")
             return
 
-        self.run_audio("Rozpoznawanie…", lambda: audio.transcribe_freestyle(clip) or "Nie rozpoznano wypowiedzi.")
+        self.run_audio("Rozpoznawanie…", lambda: audio.transcribe(clip) or "Nie rozpoznano wypowiedzi.")
 
     def on_unmount(self) -> None:
         if self.recording:

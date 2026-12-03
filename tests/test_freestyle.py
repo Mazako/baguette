@@ -42,7 +42,7 @@ class FreestyleTests(unittest.IsolatedAsyncioTestCase):
     async def test_stt_transcribes_and_releases_microphone_on_exit(self):
         with TemporaryDirectory() as temporary:
             audio = Mock(spec=Audio)
-            audio.transcribe_freestyle.return_value = "Un café."
+            audio.transcribe.return_value = "Un café."
             async with Baguette(Path(temporary), audio=audio).run_test() as pilot:
                 await pilot.press("down", "enter")
                 screen = pilot.app.screen
@@ -50,7 +50,7 @@ class FreestyleTests(unittest.IsolatedAsyncioTestCase):
                     screen.query_one(Button).press()
                     await pilot.pause()
                 await screen.workers.wait_for_complete()
-                audio.transcribe_freestyle.assert_called_once_with(audio.stop_recording.return_value)
+                audio.transcribe.assert_called_once_with(audio.stop_recording.return_value)
                 self.assertIn("Un café.", str(screen.query_one("#feedback", Static).render()))
                 screen.query_one(Button).press()
                 await pilot.pause()

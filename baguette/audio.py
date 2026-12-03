@@ -15,10 +15,8 @@ import numpy as np
 import sounddevice as sd
 import torch
 from huggingface_hub import snapshot_download
-from mlx_audio.stt.models.base import STTOutput as QwenSTTOutput
+from mlx_audio.stt.models.base import STTOutput
 from mlx_audio.stt.models.qwen3_asr import Qwen3ASRModel
-from mlx_audio.stt.models.whisper import Model as WhisperModel
-from mlx_audio.stt.models.whisper.whisper import STTOutput
 from mlx_audio.stt.utils import load_model as load_stt_model
 from mlx_audio.tts.models.qwen3_tts import Model as QwenModel
 from mlx_audio.tts.utils import load_model as load_tts_model
@@ -31,7 +29,6 @@ MODELS = {
     "voice-design": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
     "tts": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit",
     "qwen3-asr": "mlx-community/Qwen3-ASR-1.7B-8bit",
-    "whisper": "mlx-community/whisper-large-v3-turbo-asr-fp16",
     "ipa": "Cnam-LMSSC/wav2vec2-french-phonemizer-v2",
 }
 
@@ -74,7 +71,6 @@ class Audio:
         self._overrun = False
         self._tts = None
         self._qwen_asr = None
-        self._whisper = None
         self._ipa = None
 
     def _model_path(self, name: str) -> Path:
@@ -174,30 +170,26 @@ class Audio:
         )
         return collect_audio(results)
 
-    def transcribe_freestyle(self, clip: Clip) -> str:
+    def transcribe(self, clip: Clip) -> str:
         if self._qwen_asr is None:
             self._qwen_asr = cast(Qwen3ASRModel, load_stt_model(self._model_path("qwen3-asr")))
         result = self._qwen_asr.generate(clip.at_rate(16000), language="French")
-        return cast(QwenSTTOutput, result).text.strip()
+        return cast(STTOutput, result).text.strip()
 
     def recognize(self, clip: Clip, ipa: bool) -> str:
+        if not ipa:
+            return self.transcribe(clip)
         samples = clip.at_rate(16000)
-        if ipa:
-            if self._ipa is None:
-                path = self._model_path("ipa")
-                processor = AutoProcessor.from_pretrained(path, local_files_only=True)
-                model = AutoModelForCTC.from_pretrained(path, local_files_only=True, use_safetensors=True)
-                self._ipa = processor, model.eval()
-            processor, model = self._ipa
-            inputs = processor(samples, sampling_rate=16000, return_tensors="pt")
-            with torch.inference_mode():
-                tokens = model(**inputs).logits.argmax(dim=-1)
-            return processor.batch_decode(tokens, skip_special_tokens=True)[0].strip()
-
-        if self._whisper is None:
-            self._whisper = cast(WhisperModel, load_stt_model(self._model_path("whisper")))
-        result = self._whisper.generate(samples, language="fr", task="transcribe", temperature=0.0, stream=False)
-        return cast(STTOutput, result).text.strip()
+        if self._ipa is None:
+            path = self._model_path("ipa")
+            processor = AutoProcessor.from_pretrained(path, local_files_only=True)
+            model = AutoModelForCTC.from_pretrained(path, local_files_only=True, use_safetensors=True)
+            self._ipa = processor, model.eval()
+        processor, model = self._ipa
+        inputs = processor(samples, sampling_rate=16000, return_tensors="pt")
+        with torch.inference_mode():
+            tokens = model(**inputs).logits.argmax(dim=-1)
+        return processor.batch_decode(tokens, skip_special_tokens=True)[0].strip()
 
 
 def collect_audio(results) -> Clip:
