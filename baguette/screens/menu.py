@@ -8,8 +8,8 @@ from textual.containers import VerticalScroll
 from textual.screen import Screen
 from textual.widgets import Footer, ListItem, ListView, Static
 
-from ..app import Baguette
 from ..banner import CourseBanner
+from ..course_app import CourseApp
 from .flashcard_game import FlashcardGame
 from .lesson_item import LessonItem
 from .loading import LoadingScreen
@@ -17,7 +17,7 @@ from .study_session import StudySession, course_flashcards
 
 
 class MenuScreen(Screen):
-    app = getters.app(Baguette)
+    app = getters.app(CourseApp)
     BINDINGS: ClassVar[list[BindingType]] = [Binding("q", "app.quit", "Wyjdź")]
 
     def compose(self) -> ComposeResult:

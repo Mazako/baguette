@@ -11,8 +11,8 @@ from textual.screen import Screen
 from textual.widgets import Button, Footer, Input, Static
 
 from ..answers import matches_answer
-from ..app import Baguette
 from ..audio import Clip
+from ..course_app import CourseApp
 from ..lessons import (
     CourseEntry,
     Flashcard,
@@ -28,7 +28,7 @@ from .study_session import StudySession
 
 
 class LessonScreen(Screen):
-    app = getters.app(Baguette)
+    app = getters.app(CourseApp)
     BINDINGS: ClassVar[list[BindingType]] = [
         Binding("escape", "leave", "Menu"),
         Binding("left", "previous", "Wstecz", priority=True),

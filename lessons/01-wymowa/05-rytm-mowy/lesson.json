@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "id": "rytm-mowy",
+  "title": "Rytm mowy — Un café, merci.",
+  "objectivePl": "Potrafię policzyć sylaby w krótkiej wypowiedzi i płynnie powiedzieć zamówienie, wyróżniając koniec grupy rytmicznej.",
+  "slides": [
+    {
+      "id": "sylaba",
+      "type": "note",
+      "title": "Co to jest sylaba?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sylaba to część słowa, w której słyszysz jedną samogłoskę. Po polsku „chleb” ma jedną sylabę, a „ka-wa” ma dwie. Przy liczeniu sylab we francuskim kieruj się tym, co słyszysz. Kilka liter może razem oznaczać jedną samogłoskę."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Słowo",
+            "Znaczenie",
+            "Ile sylab słychać?"
+          ],
+          "rows": [
+            [
+              "pain",
+              "chleb",
+              "Jedną. Litery ain razem oznaczają jedną samogłoskę nosową."
+            ],
+            [
+              "café",
+              "kawa",
+              "Dwie. W ca-fé słychać najpierw a, potem é."
+            ],
+            [
+              "un café",
+              "kawa (jedna filiżanka)",
+              "Trzy. Krótkie słowo un też tworzy sylabę."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fiszka-cafe",
+      "type": "flashcard",
+      "front": {
+        "pl": "kawa",
+        "image": {
+          "path": "media/cafe.jpg",
+          "altPl": "Filiżanka espresso."
+        }
+      },
+      "back": {
+        "fr": "le café",
+        "partOfSpeech": "noun",
+        "example": {
+          "fr": "Un café sans sucre.",
+          "pl": "Kawę bez cukru."
+        }
+      }
+    },
+    {
+      "id": "fiszka-the",
+      "type": "flashcard",
+      "front": {
+        "pl": "herbata",
+        "image": {
+          "path": "media/the.jpg",
+          "altPl": "Szklana filiżanka herbaty."
+        }
+      },
+      "back": {
+        "fr": "le thé",
+        "partOfSpeech": "noun",
+        "example": {
+          "fr": "Un thé ?",
+          "pl": "Herbatę?"
+        }
+      }
+    },
+    {
+      "id": "fiszka-croissant",
+      "type": "flashcard",
+      "front": {
+        "pl": "rogalik francuski",
+        "image": {
+          "path": "media/croissant.jpg",
+          "altPl": "Złocisty rogalik w kształcie półksiężyca."
+        }
+      },
+      "back": {
+        "fr": "le croissant",
+        "partOfSpeech": "noun",
+        "example": {
+          "fr": "Le croissant est petit.",
+          "pl": "Rogalik jest mały."
+        }
+      }
+    },
+    {
+      "id": "fiszka-sucre",
+      "type": "flashcard",
+      "front": {
+        "pl": "cukier",
+        "image": {
+          "path": "media/sucre.jpg",
+          "altPl": "Białe kostki cukru na talerzyku."
+        }
+      },
+      "back": {
+        "fr": "le sucre",
+        "partOfSpeech": "noun",
+        "example": {
+          "fr": "Avec du sucre ?",
+          "pl": "Z cukrem?"
+        }
+      }
+    },
+    {
+      "id": "fiszka-merci",
+      "type": "flashcard",
+      "front": {
+        "pl": "dziękuję",
+        "image": {
+          "path": "media/merci.jpg",
+          "altPl": "Klient dziękuje za podaną torebkę."
+        }
+      },
+      "back": {
+        "fr": "merci",
+        "partOfSpeech": "expression",
+        "example": {
+          "fr": "Merci !",
+          "pl": "Dziękuję!"
+        }
+      }
+    },
+    {
+      "id": "powiedz-kawe",
+      "type": "pronunciation",
+      "targetFr": "Un café."
+    },
+    {
+      "id": "policz-zamowienie",
+      "type": "listening",
+      "mode": "extract",
+      "textFr": "Un croissant.",
+      "textPl": "Rogalika.",
+      "promptPl": "Ile sylab słyszysz w całym zamówieniu? Wpisz liczbę.",
+      "answers": [
+        "3",
+        "trzy"
+      ],
+      "explanationPl": "Jedna sylaba przypada na un, a dwie na croissant (crois-sant)."
+    },
+    {
+      "id": "akcent-grupy",
+      "type": "note",
+      "title": "Gdzie we francuskim pada akcent?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Akcent to wyróżnienie jednej sylaby w mowie. Po polsku w słowie „ka-wa” wyróżniasz pierwszą sylabę. We francuskim, żeby przewidzieć miejsce akcentu, warto spojrzeć na całą grupę rytmiczną. Może ją tworzyć jedno słowo albo kilka słów, które łączą się znaczeniowo i które wypowiadasz razem."
+        },
+        {
+          "type": "text",
+          "text": "W spokojnej, neutralnej wypowiedzi akcent pada na ostatnią wymawianą sylabę grupy. Często słychać go jako lekkie wydłużenie tej sylaby. Zobacz, co się dzieje, gdy dopowiadasz, jaką kawę chcesz."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Co mówisz przy ladzie",
+            "Gdzie słychać akcent, gdy mówisz to jako jedną grupę?"
+          ],
+          "rows": [
+            [
+              "Un café. (Kawę.)",
+              "Na fé. Tutaj kończy się grupa."
+            ],
+            [
+              "Un café sans sucre. (Kawę bez cukru.)",
+              "Na sucre. Słowo café jest teraz w środku grupy, a jej koniec przypada na sucre."
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Jedna odpowiedź może też mieć dwie grupy. Kiedy zamawiasz kawę i dodajesz podziękowanie, możesz powiedzieć „Un café | merci” („Kawę, dziękuję”). Kreska pokazuje granicę grup w tym wykonaniu. Wystarczy lekko wydłużyć fé, a potem ci. Między grupami możesz płynnie prowadzić głos dalej."
+        },
+        {
+          "type": "text",
+          "text": "W ćwiczeniach mówionych odsłuchaj wzór, a potem swoją próbę. Przy ostatnim zamówieniu sprawdź, czy udało ci się powiedzieć nazwę produktu płynnie i dodać merci jak w nagraniu."
+        }
+      ]
+    },
+    {
+      "id": "powiedz-kawe-podziekuj",
+      "type": "pronunciation",
+      "targetFr": "Un café, merci."
+    },
+    {
+      "id": "policz-przed-merci",
+      "type": "listening",
+      "mode": "extract",
+      "textFr": "Un thé, merci.",
+      "textPl": "Herbatę, dziękuję.",
+      "promptPl": "Ile sylab słyszysz przed słowem merci? Wpisz liczbę.",
+      "answers": [
+        "2",
+        "dwie",
+        "dwa"
+      ],
+      "explanationPl": "Un i thé mają po jednej sylabie. Razem słyszysz dwie."
+    },
+    {
+      "id": "powiedz-rogalika",
+      "type": "pronunciation",
+      "targetFr": "Un croissant, merci."
+    }
+  ]
+}

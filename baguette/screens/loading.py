@@ -7,14 +7,14 @@ from textual.binding import Binding, BindingType
 from textual.screen import Screen
 from textual.widgets import Footer, Static
 
-from ..app import Baguette
+from ..course_app import CourseApp
 from .lesson import LessonScreen
 from .slide_clips import slide_clips
 from .study_session import StudySession
 
 
 class LoadingScreen(Screen):
-    app = getters.app(Baguette)
+    app = getters.app(CourseApp)
     BINDINGS: ClassVar[list[BindingType]] = [Binding("escape", "dismiss", "Menu")]
 
     def __init__(self, session: StudySession) -> None:

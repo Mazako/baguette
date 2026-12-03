@@ -12,10 +12,18 @@ from threading import Event, RLock
 from typing import cast
 
 import numpy as np
+import sounddevice as sd
+import torch
+from huggingface_hub import snapshot_download
 from mlx_audio.stt.models.whisper import Model as WhisperModel
 from mlx_audio.stt.models.whisper.whisper import STTOutput
+from mlx_audio.stt.utils import load_model as load_stt_model
 from mlx_audio.tts.models.qwen3_tts import Model as QwenModel
+from mlx_audio.tts.utils import load_model as load_tts_model
 from numpy.typing import NDArray
+from scipy.signal import resample_poly
+from tqdm import tqdm
+from transformers import AutoModelForCTC, AutoProcessor
 
 MODELS = {
     "voice-design": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
@@ -50,20 +58,13 @@ class Clip:
         if self.rate == rate:
             return self.samples
 
-        from scipy.signal import resample_poly
-
         divisor = gcd(self.rate, rate)
         return resample_poly(self.samples, rate // divisor, self.rate // divisor).astype("float32")
 
 
 class Audio:
     def __init__(self, directory: Path) -> None:
-        try:
-            from tqdm import tqdm
-        except ImportError:
-            pass
-        else:
-            tqdm.set_lock(RLock())
+        tqdm.set_lock(RLock())
         self.directory = directory
         self._recording = None
         self._parts = []
@@ -79,8 +80,6 @@ class Audio:
         return path
 
     def start_recording(self) -> None:
-        import sounddevice as sd
-
         if self._recording is not None:
             raise AudioError("Nagranie jest już w toku.")
         self._parts = []
@@ -125,8 +124,6 @@ class Audio:
         return Clip(np.concatenate(parts), rate)
 
     def play(self, clip: Clip, stop: Event) -> None:
-        import sounddevice as sd
-
         if stop.is_set():
             return
         rate = round(sd.query_devices(kind="output")["default_samplerate"])
@@ -154,10 +151,8 @@ class Audio:
         if path.exists():
             return path
 
-        from mlx_audio.tts.utils import load_model
-
         if self._tts is None:
-            self._tts = cast(QwenModel, load_model(self._model_path("tts")))
+            self._tts = cast(QwenModel, load_tts_model(self._model_path("tts")))
         results = self._tts.generate(
             text=text, lang_code="french", ref_audio=str(reference), ref_text=VOICE_TEXT
         )
@@ -167,9 +162,6 @@ class Audio:
     def recognize(self, clip: Clip, ipa: bool) -> str:
         samples = clip.at_rate(16000)
         if ipa:
-            import torch
-            from transformers import AutoModelForCTC, AutoProcessor
-
             if self._ipa is None:
                 path = self._model_path("ipa")
                 processor = AutoProcessor.from_pretrained(path, local_files_only=True)
@@ -181,10 +173,8 @@ class Audio:
                 tokens = model(**inputs).logits.argmax(dim=-1)
             return processor.batch_decode(tokens, skip_special_tokens=True)[0].strip()
 
-        from mlx_audio.stt.utils import load_model
-
         if self._whisper is None:
-            self._whisper = cast(WhisperModel, load_model(self._model_path("whisper")))
+            self._whisper = cast(WhisperModel, load_stt_model(self._model_path("whisper")))
         result = self._whisper.generate(samples, language="fr", task="transcribe", temperature=0.0, stream=False)
         return cast(STTOutput, result).text.strip()
 
@@ -220,9 +210,6 @@ def write_wave(path: Path, clip: Clip) -> None:
 
 
 def prepare_audio(directory: Path, report: Callable[[str], None] = print) -> None:
-    from huggingface_hub import snapshot_download
-    from mlx_audio.tts.utils import load_model
-
     for name, repo in MODELS.items():
         report(f"Pobieranie {repo}…")
         snapshot_download(
@@ -237,7 +224,7 @@ def prepare_audio(directory: Path, report: Callable[[str], None] = print) -> Non
         if reference.exists():
             continue
         if designer is None:
-            designer = cast(QwenModel, load_model(directory / "models" / "voice-design"))
+            designer = cast(QwenModel, load_tts_model(directory / "models" / "voice-design"))
         report(f"Tworzenie lokalnego głosu {voice}…")
         results = designer.generate_voice_design(VOICE_TEXT, instruct=instruction, language="french")
         write_wave(reference, collect_audio(results))

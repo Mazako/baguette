@@ -11,9 +11,9 @@ Zaplanuj obszerny zestaw fiszek. Zbierz francuskie słownictwo z całej lekcji, 
 
 ## Plan i pierwsza recenzja
 
-1. Rozpisz po polsku cel i kolejność slajdów. Wskaż nowe słowa, zwroty, wymowę lub gramatykę, przykłady z życia i to, co sprawdzi każde ćwiczenie. Uwzględnij, że uczeń zaczyna od zera.
+1. Rozpisz po polsku cel i kolejność slajdów. Wskaż nowe słowa, zwroty, wymowę lub gramatykę, przykłady z życia i to, co sprawdzi każde ćwiczenie. Uwzględnij, że uczeń zaczyna od zera. Dla głównego zagadnienia lekcji zaplanuj osobny slajd teoretyczny przed ćwiczeniem, które wymaga zastosowania reguły. Wyjaśnij po polsku, na czym polega dane zjawisko, i pokaż na przetłumaczonym przykładzie, jak uczeń może je rozpoznać.
 2. Przekaż plan do niezależnej recenzji w nowym kontekście. Użyj subagenta bez historii bieżącej rozmowy i daj mu plan, zakres lekcji oraz zwięzły opis wcześniejszego materiału. Poproś, by jako nauczyciel francuskiego dla polskojęzycznych początkujących ocenił poprawność języka, poziom, kolejność materiału i zgodność z celem. Jeśli osobny kontekst jest niedostępny, zgłoś blokadę przed przedstawieniem planu jako zrecenzowanego.
-3. Uwzględnij poprawki i przedstaw użytkownikowi plan tekstowy wraz z decyzjami wymagającymi jego oceny. W podsumowaniu tej fazy zamieść listę „Nowe fiszki” i wymień każde planowane nowe hasło po francusku z polskim znaczeniem. Daj mu możliwość zgłoszenia uwag przed przejściem do JSON-a.
+3. Uwzględnij poprawki i przedstaw użytkownikowi plan tekstowy wraz z decyzjami wymagającymi jego oceny. W odpowiedzi na czacie pokaż pełną treść każdego planowanego slajdu typu `note` w kolejności lekcji. Podaj numer slajdu, tytuł i wszystkie bloki tak, jak przeczyta je uczeń, wraz z przykładami i tłumaczeniami. W podsumowaniu tej fazy zamieść listę „Nowe fiszki” i wymień każde planowane nowe hasło po francusku z polskim znaczeniem. Daj mu możliwość zgłoszenia uwag przed przejściem do JSON-a.
 
 ## Lekcja i druga recenzja
 

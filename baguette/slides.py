@@ -4,6 +4,7 @@ from textual.containers import Vertical
 from textual.content import Content
 from textual.widgets import Button, DataTable, Input, Static
 
+from .card_image import CardImage
 from .lessons import (
     CourseEntry,
     Flashcard,
@@ -21,8 +22,6 @@ def flashcard_front(entry: CourseEntry, slide: Flashcard, kitty: bool) -> Compos
     image = slide.front.image
     yield Static(slide.front.pl, classes="slide-title", markup=False)
     if kitty:
-        from .card_image import CardImage
-
         yield CardImage(
             entry.image_path(image), id="card-image",
             on_error=lambda _: Static(image.altPl, markup=False),

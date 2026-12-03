@@ -10,13 +10,13 @@ from textual.screen import Screen
 from textual.widgets import Button, Footer, Input, Static
 
 from ..answers import matches_answer
-from ..app import Baguette
+from ..course_app import CourseApp
 from ..lessons import CourseEntry, Flashcard
 from ..slides import flashcard_front
 
 
 class FlashcardGame(Screen):
-    app = getters.app(Baguette)
+    app = getters.app(CourseApp)
     AUTO_FOCUS = "#answer"
     BINDINGS: ClassVar[list[BindingType]] = [Binding("escape", "dismiss", "Menu")]
 
