@@ -5,6 +5,7 @@ from textual.content import Content
 from textual.widgets import Button, DataTable, Input, Static
 
 from .card_image import CardImage
+from .answers import pronunciation_text
 from .lessons import (
     CourseEntry,
     Flashcard,
@@ -86,7 +87,7 @@ class SlideView(Vertical):
                 transcript.display = False
                 yield transcript
             case Pronunciation() as slide:
-                yield Static(slide.targetFr, classes="slide-title", markup=False)
+                yield Static(pronunciation_text(slide.targetFr), classes="slide-title", markup=False)
                 yield Button("Odsłuchaj wzór", id="listen")
                 yield Button("Nagraj próbę", id="record", variant="primary")
                 yield Button("Odsłuchaj swoją próbę", id="replay", disabled=True)

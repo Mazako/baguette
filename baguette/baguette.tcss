@@ -3,7 +3,7 @@ Screen {
     color: #f6ece0;
 }
 
-MenuScreen, LoadingScreen, LessonScreen {
+MenuScreen, LoadingScreen, LessonScreen, FreestyleScreen {
     padding: 1 3 0 3;
 }
 

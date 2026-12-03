@@ -15,6 +15,8 @@ import numpy as np
 import sounddevice as sd
 import torch
 from huggingface_hub import snapshot_download
+from mlx_audio.stt.models.base import STTOutput as QwenSTTOutput
+from mlx_audio.stt.models.qwen3_asr import Qwen3ASRModel
 from mlx_audio.stt.models.whisper import Model as WhisperModel
 from mlx_audio.stt.models.whisper.whisper import STTOutput
 from mlx_audio.stt.utils import load_model as load_stt_model
@@ -28,6 +30,7 @@ from transformers import AutoModelForCTC, AutoProcessor
 MODELS = {
     "voice-design": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
     "tts": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit",
+    "qwen3-asr": "mlx-community/Qwen3-ASR-1.7B-8bit",
     "whisper": "mlx-community/whisper-large-v3-turbo-asr-fp16",
     "ipa": "Cnam-LMSSC/wav2vec2-french-phonemizer-v2",
 }
@@ -70,6 +73,7 @@ class Audio:
         self._parts = []
         self._overrun = False
         self._tts = None
+        self._qwen_asr = None
         self._whisper = None
         self._ipa = None
 
@@ -142,22 +146,39 @@ class Audio:
             self.play(read_wave(self.synthesize(text, voice)), stop)
 
     def synthesize(self, text: str, voice: str) -> Path:
-        reference = self.directory / "voices" / f"{voice}.wav"
-        if not reference.is_file():
-            raise AudioError("Brak próbki głosu. Uruchom setup-audio.")
+        reference = self._reference(voice)
         key = json.dumps([MODELS["tts"], voice, VOICE_TEXT, text], ensure_ascii=False).encode()
         digest = sha256(key + reference.read_bytes()).hexdigest()
         path = self.directory / "cache" / f"{digest}.wav"
         if path.exists():
             return path
 
+        write_wave(path, self._generate_clip(text, reference))
+        return path
+
+    def _reference(self, voice: str) -> Path:
+        reference = self.directory / "voices" / f"{voice}.wav"
+        if not reference.is_file():
+            raise AudioError("Brak próbki głosu. Uruchom setup-audio.")
+        return reference
+
+    def speak_freestyle(self, text: str, voice: str, stop: Event) -> None:
+        if not stop.is_set():
+            self.play(self._generate_clip(text, self._reference(voice)), stop)
+
+    def _generate_clip(self, text: str, reference: Path) -> Clip:
         if self._tts is None:
             self._tts = cast(QwenModel, load_tts_model(self._model_path("tts")))
         results = self._tts.generate(
             text=text, lang_code="french", ref_audio=str(reference), ref_text=VOICE_TEXT
         )
-        write_wave(path, collect_audio(results))
-        return path
+        return collect_audio(results)
+
+    def transcribe_freestyle(self, clip: Clip) -> str:
+        if self._qwen_asr is None:
+            self._qwen_asr = cast(Qwen3ASRModel, load_stt_model(self._model_path("qwen3-asr")))
+        result = self._qwen_asr.generate(clip.at_rate(16000), language="French")
+        return cast(QwenSTTOutput, result).text.strip()
 
     def recognize(self, clip: Clip, ipa: bool) -> str:
         samples = clip.at_rate(16000)

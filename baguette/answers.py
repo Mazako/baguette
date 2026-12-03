@@ -1,7 +1,13 @@
+import re
 import unicodedata
 from collections.abc import Iterable
 
 APOSTROPHES = str.maketrans({"’": "'", "‘": "'", "ʼ": "'"})
+
+
+def pronunciation_text(text: str) -> str:
+    words = re.findall(r"[^\W_]+(?:['’‘ʼ\-‐‑][^\W_]+)*", unicodedata.normalize("NFC", text))
+    return " ".join(words)
 
 
 def normalize_text(text: str) -> str:

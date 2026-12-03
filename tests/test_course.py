@@ -23,7 +23,7 @@ class FakeAudio:
         self.recording = False
         self.replayed = []
         self.ipa_calls = []
-        self.results = iter(("Bonjour.", "tu", "ty"))
+        self.results = iter(("« Bonjour ! Ça va ? »", "tu", "ty"))
 
     def synthesize(self, text, voice):
         self.prepared.append((text, voice))
@@ -92,7 +92,7 @@ def create_lesson(root):
                 ],
                 "answers": ["2"],
             },
-            {"id": "speak", "type": "pronunciation", "targetFr": "Bonjour."},
+            {"id": "speak", "type": "pronunciation", "targetFr": "Bonjour, ça va ?"},
             {"id": "ipa", "type": "pronunciation", "targetFr": "tu", "acceptedIpa": ["ty"]},
         ],
     }
@@ -172,6 +172,8 @@ class CourseTests(unittest.IsolatedAsyncioTestCase):
             await pilot.press("right")
 
             self.assertEqual(audio.played[-1], audio.played[-2])
+
+            self.assertEqual(str(screen.query_one(".slide-title", Static).content), "Bonjour ça va")
 
             for correct in (True, False, True):
                 await pilot.pause(0.22)

@@ -10,7 +10,7 @@ from textual.containers import Horizontal, VerticalScroll
 from textual.screen import Screen
 from textual.widgets import Button, Footer, Input, Static
 
-from ..answers import matches_answer
+from ..answers import matches_answer, pronunciation_text
 from ..audio import Clip
 from ..course_app import CourseApp
 from ..lessons import (
@@ -340,14 +340,17 @@ class LessonScreen(Screen):
 
     def pronunciation_result(self, slide: Pronunciation, recognized: str) -> None:
         answers = slide.acceptedIpa or [slide.targetFr, *(slide.acceptedTranscripts or [])]
+        if not slide.acceptedIpa:
+            recognized = pronunciation_text(recognized)
+            answers = [pronunciation_text(answer) for answer in answers]
         if matches_answer(recognized, answers, ipa=bool(slide.acceptedIpa)):
             self.passed.add(slide.id)
             self.show_feedback(f"Dobrze. Rozpoznano: {recognized}")
             self.query_one("#next", Button).focus()
         else:
             self.passed.discard(slide.id)
-            result = f"Rozpoznano: {recognized}." if recognized else "Nie udało się rozpoznać wypowiedzi."
-            self.show_feedback(f"{result} Spróbuj ponownie.", error=True)
+            result = f"Rozpoznano: {recognized}" if recognized else "Nie udało się rozpoznać wypowiedzi."
+            self.show_feedback(f"{result}\nSpróbuj ponownie.", error=True)
             self.query_one("#record", Button).focus()
 
     def on_unmount(self) -> None:

@@ -11,6 +11,7 @@ from textual.widgets import Footer, ListItem, ListView, Static
 from ..banner import CourseBanner
 from ..course_app import CourseApp
 from .flashcard_game import FlashcardGame
+from .freestyle import SttFreestyle, TtsFreestyle
 from .lesson_item import LessonItem
 from .loading import LoadingScreen
 from .study_session import StudySession, course_flashcards
@@ -24,8 +25,8 @@ class MenuScreen(Screen):
         yield CourseBanner(id="wordmark")
         yield Static("Francuski od zera do A1", id="subtitle")
         entries = self.app.entries
+        items = []
         if entries:
-            items = []
             for module, group in groupby(entries, key=lambda entry: entry.module):
                 items.append(ListItem(Static(module, classes="module-label", markup=False), disabled=True))
                 items.extend(LessonItem(entry, entry.lesson.id in self.app.completed) for entry in group)
@@ -33,14 +34,16 @@ class MenuScreen(Screen):
             if self.flashcards:
                 items.append(ListItem(Static("Tryb fiszek"), id="flashcards-mode"))
                 items.append(ListItem(Static("Gra w fiszki"), id="flashcard-game"))
-            lessons = ListView(*items, id="lessons")
-            lessons.border_title = "Lekcje"
-            yield lessons
         else:
             yield Static(
                 "Brak zapisanych lekcji. Zatwierdzone lekcje z katalogu lessons/ pojawią się tutaj.",
                 id="empty",
             )
+        items.append(ListItem(Static("TTS freestyle"), id="tts-freestyle"))
+        items.append(ListItem(Static("STT freestyle"), id="stt-freestyle"))
+        menu = ListView(*items, id="lessons")
+        menu.border_title = "Menu"
+        yield menu
         if self.app.errors:
             with VerticalScroll(id="menu-errors"):
                 for error in self.app.errors:
@@ -48,7 +51,7 @@ class MenuScreen(Screen):
         yield Footer()
 
     @on(ListView.Selected)
-    def open_lesson(self, event: ListView.Selected) -> None:
+    def open_selection(self, event: ListView.Selected) -> None:
         if isinstance(event.item, LessonItem):
             self.app.push_screen(LoadingScreen(StudySession.from_lesson(event.item.entry)))
         elif event.item.id == "flashcards-mode":
@@ -56,6 +59,10 @@ class MenuScreen(Screen):
             self.app.push_screen(LoadingScreen(session))
         elif event.item.id == "flashcard-game":
             self.app.push_screen(FlashcardGame(self.flashcards))
+        elif event.item.id == "tts-freestyle":
+            self.app.push_screen(TtsFreestyle())
+        elif event.item.id == "stt-freestyle":
+            self.app.push_screen(SttFreestyle())
 
     def on_screen_resume(self) -> None:
         for item in self.query(LessonItem):
