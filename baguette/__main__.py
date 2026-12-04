@@ -14,6 +14,8 @@ def main() -> int:
     cli = argparse.ArgumentParser(prog="baguette", description="French course from beginner to A1")
     cli.add_argument("command", nargs="?", choices=("setup-audio",), help="download models and prepare voices")
     args = cli.parse_args()
+    if args.command is None:
+        logger.info("BAGUETTE APP STARTED")
     try:
         if args.command == "setup-audio":
             from .audio import prepare_audio
@@ -37,6 +39,9 @@ def main() -> int:
     except Exception:
         logger.exception("Baguette failed.")
         return 1
+    finally:
+        if args.command is None:
+            logger.info("BAGUETTE APP STOPPED")
 
 
 if __name__ == "__main__":
