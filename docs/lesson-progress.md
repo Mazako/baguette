@@ -2,7 +2,7 @@
 
 Rejestr obejmuje lekcje zatwierdzone i zapisane w `lessons/`. Numery odpowiadają kolejności w [syllabusie](syllabus.md).
 
-Zapisane lekcje z syllabusa: **5 z 38**.
+Zapisane lekcje z syllabusa: **6 z 38**.
 
 | Nr | Moduł | Lekcja | Identyfikator | Plik |
 | --- | --- | --- | --- | --- |
@@ -11,6 +11,7 @@ Zapisane lekcje z syllabusa: **5 z 38**.
 | 3 | Podstawy wymowy | Spółgłoski i końcówki — co słychać na końcu słowa? | `spolgloski-i-koncowki` | [lesson.json](../lessons/01-wymowa/03-spolgloski-i-koncowki/lesson.json) |
 | 4 | Podstawy wymowy | Łączenie słów — les amis i vous avez | `laczenie-slow` | [lesson.json](../lessons/01-wymowa/04-laczenie-slow/lesson.json) |
 | 5 | Podstawy wymowy | Rytm mowy — Un café, merci. | `rytm-mowy` | [lesson.json](../lessons/01-wymowa/05-rytm-mowy/lesson.json) |
+| 6 | Podstawy wymowy | Jak przeczytać nowe słowo? | `jak-przeczytac-nowe-slowo` | [lesson.json](../lessons/01-wymowa/06-jak-przeczytac-nowe-slowo/lesson.json) |
 
 Lekcja 3 zawiera 19 slajdów. Fiszki *grand*, *trop*, *sans* i *petit* pokazują cztery często nieme końcowe litery (D, P, S, T). Przy obu przymiotnikach od razu poznajesz formę żeńską: *grande* i *petite*.
 

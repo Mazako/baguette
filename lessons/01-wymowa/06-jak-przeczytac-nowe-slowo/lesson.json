@@ -1,0 +1,238 @@
+{
+  "version": 1,
+  "id": "jak-przeczytac-nowe-slowo",
+  "title": "Jak przeczytać nowe słowo?",
+  "objectivePl": "Potrafię rozpoznać w nowym słowie znane połączenia liter, przeczytać je na głos i porównać swoją wymowę z nagraniem.",
+  "slides": [
+    {
+      "id": "czytanie-oi",
+      "type": "note",
+      "title": "Jak przeczytać „oi”?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Kiedy widzisz litery „oi”, przeczytaj je razem. W słowie moi („ja”) słychać połączenie podobne do polskiego „ła” w słowie „łapa”. Zacznij od m i płynnie dodaj „ła”. Całe moi mieści się w jednej sylabie."
+        },
+        {
+          "type": "text",
+          "text": "To samo połączenie usłyszysz w bonsoir („dobry wieczór”). Powiedz to słowo na dwa uderzenia: bon–soir. Litery oi mieszczą się w drugiej sylabie, a po nich słychać francuskie r."
+        }
+      ]
+    },
+    {
+      "id": "moi",
+      "type": "flashcard",
+      "front": {
+        "pl": "ja (w odpowiedzi na pytanie „Kto chce kawę?”)",
+        "image": {
+          "path": "media/moi.png",
+          "altPl": "Kobieta wskazuje na siebie przy stoliku w kawiarni."
+        }
+      },
+      "back": {
+        "fr": "moi",
+        "partOfSpeech": "other",
+        "example": {
+          "fr": "Moi, merci !",
+          "pl": "Ja, dziękuję!"
+        }
+      }
+    },
+    {
+      "id": "bonsoir",
+      "type": "flashcard",
+      "front": {
+        "pl": "dobry wieczór",
+        "image": {
+          "path": "media/bonsoir.png",
+          "altPl": "Dwie osoby witają się przed kawiarnią o zmierzchu."
+        }
+      },
+      "back": {
+        "fr": "bonsoir",
+        "partOfSpeech": "expression",
+        "example": {
+          "fr": "Bonsoir !",
+          "pl": "Dobry wieczór!"
+        }
+      }
+    },
+    {
+      "id": "powiedz-bonsoir",
+      "type": "pronunciation",
+      "targetFr": "bonsoir"
+    },
+    {
+      "id": "czytanie-au-eau",
+      "type": "note",
+      "title": "Jedno „o” zapisane jako „au” lub „eau”",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "W wyrażeniu au revoir („do widzenia”) początkowe au czytasz jak jedno „o”. W drugiej części, revoir, znajdziesz też znane już oi."
+        },
+        {
+          "type": "text",
+          "text": "Ten sam dźwięk można zapisać trzema literami. W l’eau („woda”) przeczytaj eau jako jedno „o”. Na początku słychać l, więc całe l’eau ma jedną sylabę."
+        }
+      ]
+    },
+    {
+      "id": "revoir",
+      "type": "flashcard",
+      "front": {
+        "pl": "do widzenia",
+        "image": {
+          "path": "media/revoir.png",
+          "altPl": "Osoba wychodzi z kawiarni i macha na pożegnanie."
+        }
+      },
+      "back": {
+        "fr": "au revoir",
+        "partOfSpeech": "expression",
+        "example": {
+          "fr": "Au revoir !",
+          "pl": "Do widzenia!"
+        }
+      }
+    },
+    {
+      "id": "eau",
+      "type": "flashcard",
+      "front": {
+        "pl": "woda",
+        "image": {
+          "path": "media/eau.png",
+          "altPl": "Szklanka i karafka z wodą na stole."
+        }
+      },
+      "back": {
+        "fr": "l’eau",
+        "partOfSpeech": "noun",
+        "example": {
+          "fr": "Avec de l’eau ?",
+          "pl": "Z wodą?"
+        }
+      }
+    },
+    {
+      "id": "powiedz-au-revoir",
+      "type": "pronunciation",
+      "targetFr": "au revoir"
+    },
+    {
+      "id": "czytanie-ch-j",
+      "type": "note",
+      "title": "Co słychać w „chocolat” i „bonjour”?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Francuskie ch często brzmi podobnie do polskiego „sz”. Tak zaczyna się chocolat („czekolada”). Powiedz je w trzech sylabach: cho–co–lat. Ostatnia sylaba kończy się w wymowie na „a”. Końcowe t jest nieme."
+        },
+        {
+          "type": "text",
+          "text": "Francuskie j brzmi podobnie do polskiego „ż”. W bonjour („dzień dobry”) usłyszysz je na początku drugiej sylaby: bon–jour. Po j pojawia się ou, które znasz już ze słowa tout („wszystko”)."
+        }
+      ]
+    },
+    {
+      "id": "chocolat",
+      "type": "flashcard",
+      "front": {
+        "pl": "czekolada",
+        "image": {
+          "path": "media/chocolat.png",
+          "altPl": "Filiżanka gorącej czekolady obok kawałków czekolady."
+        }
+      },
+      "back": {
+        "fr": "le chocolat",
+        "partOfSpeech": "noun",
+        "example": {
+          "fr": "Un chocolat, merci.",
+          "pl": "Poproszę gorącą czekoladę."
+        }
+      }
+    },
+    {
+      "id": "bonjour",
+      "type": "flashcard",
+      "front": {
+        "pl": "dzień dobry",
+        "image": {
+          "path": "media/bonjour.png",
+          "altPl": "Poranne powitanie w jasno oświetlonej kawiarni."
+        }
+      },
+      "back": {
+        "fr": "bonjour",
+        "partOfSpeech": "expression",
+        "example": {
+          "fr": "Bonjour !",
+          "pl": "Dzień dobry!"
+        }
+      }
+    },
+    {
+      "id": "rozpoznaj-powitanie",
+      "type": "listening",
+      "mode": "recognize",
+      "promptPl": "Posłuchaj i wybierz powitanie, które słyszysz.",
+      "textFr": "Bonsoir !",
+      "textPl": "Dobry wieczór!",
+      "choices": [
+        {
+          "id": "dzien",
+          "text": "Bonjour !",
+          "textPl": "Dzień dobry!"
+        },
+        {
+          "id": "wieczor",
+          "text": "Bonsoir !",
+          "textPl": "Dobry wieczór!"
+        }
+      ],
+      "correctChoiceId": "wieczor",
+      "explanationPl": "Oba powitania zaczynają się od bon. W drugiej sylabie nagrania słychać soir, jak w bonsoir."
+    },
+    {
+      "id": "przed-pierwsza-proba",
+      "type": "note",
+      "title": "Najpierw przeczytaj samodzielnie",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Na następnym slajdzie zobaczysz nowe słowo. Przyjrzyj się literom na początku i na końcu. Które połączenia rozpoznajesz?"
+        },
+        {
+          "type": "text",
+          "text": "Przeczytaj całość na głos i nagraj swoją próbę. Dopiero potem włącz wzór. Porównaj początek słowa i jego ostatnią sylabę ze swoją wymową."
+        }
+      ]
+    },
+    {
+      "id": "przeczytaj-nowe-slowo",
+      "type": "pronunciation",
+      "targetFr": "le chapeau"
+    },
+    {
+      "id": "chapeau",
+      "type": "flashcard",
+      "front": {
+        "pl": "kapelusz",
+        "image": {
+          "path": "media/chapeau.png",
+          "altPl": "Słomkowy kapelusz z szerokim rondem i ciemną wstążką."
+        }
+      },
+      "back": {
+        "fr": "le chapeau",
+        "partOfSpeech": "noun",
+        "example": {
+          "fr": "Un grand chapeau.",
+          "pl": "Duży kapelusz."
+        }
+      }
+    }
+  ]
+}
