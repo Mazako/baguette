@@ -1,6 +1,7 @@
-from .course_app import CourseApp
-from .course_app import in_kitty as in_kitty
+from .course_app import CourseApp, in_kitty
 from .screens.menu import MenuScreen
+
+__all__ = ["Baguette", "in_kitty"]
 
 
 class Baguette(CourseApp):

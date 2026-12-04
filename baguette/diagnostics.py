@@ -12,7 +12,7 @@ def configure_diagnostics(path: Path) -> TextIO:
     for name in ("__stdout__", "__stderr__"):
         stream = getattr(sys, name)
         stream.flush()
-        terminal = open(
+        terminal = os.fdopen(
             os.dup(stream.fileno()), "w", encoding=stream.encoding, errors=stream.errors, buffering=1
         )
         setattr(sys, name, terminal)

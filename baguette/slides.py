@@ -4,8 +4,8 @@ from textual.containers import Vertical
 from textual.content import Content
 from textual.widgets import Button, DataTable, Input, Static
 
-from .card_image import CardImage
 from .answers import pronunciation_text
+from .card_image import CardImage
 from .lessons import (
     CourseEntry,
     Flashcard,
