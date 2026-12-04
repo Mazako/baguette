@@ -17,10 +17,10 @@ class Progress:
 
         data = json.loads(content)
         if not isinstance(data, dict) or type(data.get("version")) is not int or data["version"] != 1:
-            raise ValueError("Nieobsługiwana wersja pliku postępu.")
+            raise ValueError("Unsupported progress file version.")
         ids = data.get("completedLessonIds")
         if not isinstance(ids, list) or not all(isinstance(item, str) and item.strip() for item in ids):
-            raise ValueError("Niepoprawna lista ukończonych lekcji.")
+            raise ValueError("Invalid completed lesson list.")
         return set(ids)
 
     def complete(self, lesson_id: str) -> None:

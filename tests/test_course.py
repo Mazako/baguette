@@ -267,9 +267,11 @@ class CourseTests(unittest.IsolatedAsyncioTestCase):
             bad.parent.mkdir()
             document["slides"] = [document["slides"][3] | {"correctChoiceId": "brak"}]
             bad.write_text(json.dumps(document))
-            entries, errors = discover_lessons(root / "lessons")
+            with self.assertLogs("baguette.lessons", level="ERROR") as logs:
+                entries, errors = discover_lessons(root / "lessons")
             self.assertEqual([entry.lesson.id for entry in entries], ["proba"])
-            self.assertIn("correctChoiceId", errors[0])
+            self.assertIn("Niepoprawna lekcja", errors[0])
+            self.assertIn("correctChoiceId must refer to one of the choices.", logs.output[0])
 
     def test_corrupt_progress_is_preserved(self):
         with TemporaryDirectory() as temporary:

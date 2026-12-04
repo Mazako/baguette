@@ -1,4 +1,5 @@
 import asyncio
+import logging
 from collections.abc import Callable
 from random import choice
 from threading import Event
@@ -11,8 +12,10 @@ from textual.containers import VerticalScroll
 from textual.screen import Screen
 from textual.widgets import Button, Footer, Input, Static
 
-from ..audio import VOICES
+from ..audio import VOICES, audio_error_message
 from ..course_app import CourseApp
+
+logger = logging.getLogger(__name__)
 
 
 class FreestyleScreen(Screen):
@@ -42,7 +45,8 @@ class FreestyleScreen(Screen):
             try:
                 result = await asyncio.get_running_loop().run_in_executor(self.app.audio_executor, work)
             except Exception as error:
-                result = f"Błąd audio: {error}"
+                logger.exception("Freestyle audio operation failed.")
+                result = audio_error_message(error, "Błąd audio. Szczegóły w .baguette/textual.log.")
             if not self.stop_audio.is_set():
                 feedback.update(result or "")
                 button.disabled = False
@@ -104,7 +108,8 @@ class SttFreestyle(FreestyleScreen):
             event.button.label = "Nagraj"
             clip = audio.stop_recording()
         except Exception as error:
-            feedback.update(f"Błąd mikrofonu: {error}")
+            logger.exception("Could not record freestyle audio.")
+            feedback.update(audio_error_message(error, "Błąd mikrofonu. Szczegóły w .baguette/textual.log."))
             return
 
         self.run_audio("Rozpoznawanie…", lambda: audio.transcribe(clip) or "Nie rozpoznano wypowiedzi.")

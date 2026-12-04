@@ -1,26 +1,43 @@
 import argparse
+import logging
 import os
 from pathlib import Path
 
-from .app import Baguette, in_kitty
-from .audio import prepare_audio
+from .diagnostics import configure_diagnostics
+
+logger = logging.getLogger(__name__)
 
 
-def main() -> None:
-    cli = argparse.ArgumentParser(prog="baguette", description="Kurs francuskiego od zera do A1")
-    cli.add_argument("command", nargs="?", choices=("setup-audio",), help="pobierz modele i przygotuj głosy")
-    args = cli.parse_args()
+def main() -> int:
     root = Path(__file__).resolve().parent.parent
-    if args.command == "setup-audio":
-        try:
+    output = configure_diagnostics(root / ".baguette" / "textual.log")
+    cli = argparse.ArgumentParser(prog="baguette", description="French course from beginner to A1")
+    cli.add_argument("command", nargs="?", choices=("setup-audio",), help="download models and prepare voices")
+    args = cli.parse_args()
+    try:
+        if args.command == "setup-audio":
+            from .audio import prepare_audio
+
             prepare_audio(root / ".baguette")
-        except ImportError as error:
-            cli.exit(1, f"Brak zależności audio: {error}. Uruchom uv sync --extra audio.\n")
-    else:
+            return 0
+
+        from .app import Baguette, in_kitty
+
         if in_kitty():
             os.environ.pop("NO_COLOR", None)
-        Baguette(root).run()
+        app = Baguette(root, diagnostics=output)
+        app.run()
+        return app.return_code or 0
+    except ImportError:
+        logger.exception("Could not import an application dependency. Run uv sync --locked --extra audio.")
+        return 1
+    except KeyboardInterrupt:
+        logger.info("Interrupted by the user.")
+        return 130
+    except Exception:
+        logger.exception("Baguette failed.")
+        return 1
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

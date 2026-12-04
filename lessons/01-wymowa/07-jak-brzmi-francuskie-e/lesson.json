@@ -1,0 +1,262 @@
+{
+  "version": 1,
+  "id": "jak-brzmi-francuskie-e",
+  "title": "Jak brzmi francuskie e?",
+  "objectivePl": "Potrafię rozróżnić ze słuchu é i è, wymówić café i père oraz powiedzieć rue w jednej sylabie.",
+  "slides": [
+    {
+      "id": "regula-e-z-kreska",
+      "type": "note",
+      "title": "Reguła wymowy é i è",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Kreska nad literą e podpowiada, jak ułożyć usta. Przy é rozchyl je lekko. Przy è opuść żuchwę trochę niżej."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Słowo",
+            "Znaczenie",
+            "Jak je powiedzieć"
+          ],
+          "rows": [
+            [
+              "café",
+              "kawa",
+              "Powiedz ca-fé w dwóch sylabach. Przy końcowym é usta są lekko rozchylone."
+            ],
+            [
+              "père",
+              "ojciec",
+              "Otwórz usta trochę szerzej przy è. Całe słowo ma jedną sylabę."
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Powiedz powoli café, a potem père. Zwróć uwagę na ruch żuchwy przy é i è."
+        }
+      ]
+    },
+    {
+      "id": "pere",
+      "type": "flashcard",
+      "front": {
+        "pl": "ojciec",
+        "image": {
+          "path": "media/pere.png",
+          "altPl": "Ojciec trzyma dziecko na rękach."
+        }
+      },
+      "back": {
+        "fr": "le père",
+        "partOfSpeech": "noun",
+        "example": {
+          "fr": "Avec le père",
+          "pl": "Z ojcem"
+        }
+      }
+    },
+    {
+      "id": "mere",
+      "type": "flashcard",
+      "front": {
+        "pl": "matka",
+        "image": {
+          "path": "media/mere.png",
+          "altPl": "Matka idzie z dzieckiem za rękę."
+        }
+      },
+      "back": {
+        "fr": "la mère",
+        "partOfSpeech": "noun",
+        "example": {
+          "fr": "Avec la mère",
+          "pl": "Z matką"
+        }
+      }
+    },
+    {
+      "id": "bebe",
+      "type": "flashcard",
+      "front": {
+        "pl": "niemowlę",
+        "image": {
+          "path": "media/bebe.png",
+          "altPl": "Niemowlę leży na kocyku."
+        }
+      },
+      "back": {
+        "fr": "le bébé",
+        "partOfSpeech": "noun",
+        "example": {
+          "fr": "Bonjour, bébé !",
+          "pl": "Cześć, maluszku!"
+        }
+      }
+    },
+    {
+      "id": "creme",
+      "type": "flashcard",
+      "front": {
+        "pl": "śmietanka do kawy",
+        "image": {
+          "path": "media/creme.png",
+          "altPl": "Z dzbanuszka płynie śmietanka do filiżanki kawy."
+        }
+      },
+      "back": {
+        "fr": "la crème",
+        "partOfSpeech": "noun",
+        "example": {
+          "fr": "La crème, merci.",
+          "pl": "Śmietankę, dziękuję."
+        }
+      }
+    },
+    {
+      "id": "sluchaj-1",
+      "type": "listening",
+      "mode": "recognize",
+      "promptPl": "Którą samogłoskę słyszysz?",
+      "textFr": "thé",
+      "textPl": "herbata",
+      "choices": [
+        {
+          "id": "ferme",
+          "text": "é jak w café",
+          "textFr": "café"
+        },
+        {
+          "id": "ouvert",
+          "text": "è jak w père",
+          "textFr": "père"
+        }
+      ],
+      "correctChoiceId": "ferme"
+    },
+    {
+      "id": "sluchaj-2",
+      "type": "listening",
+      "mode": "recognize",
+      "promptPl": "Którą samogłoskę słyszysz?",
+      "textFr": "mère",
+      "textPl": "matka",
+      "choices": [
+        {
+          "id": "ferme",
+          "text": "é jak w café",
+          "textFr": "café"
+        },
+        {
+          "id": "ouvert",
+          "text": "è jak w père",
+          "textFr": "père"
+        }
+      ],
+      "correctChoiceId": "ouvert"
+    },
+    {
+      "id": "powiedz-cafe",
+      "type": "pronunciation",
+      "targetFr": "café",
+      "acceptedIpa": [
+        "kafe"
+      ]
+    },
+    {
+      "id": "powiedz-pere",
+      "type": "pronunciation",
+      "targetFr": "père",
+      "acceptedIpa": [
+        "pɛʁ"
+      ]
+    },
+    {
+      "id": "regula-e-bez-kreski",
+      "type": "note",
+      "title": "Reguła wymowy e bez kreski w le i rue",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Le to rodzajnik, który znasz choćby z le sac („torba”). Kiedy wymawiasz samo le, po l słychać samogłoskę. Lekko zaokrąglij usta i powiedz le jednym krótkim ruchem."
+        },
+        {
+          "type": "text",
+          "text": "W słowie rue („ulica”) samogłoskę zapisujemy literą u. Końcowe e jest nieme. Powiedz francuskie r, przejdź do u i na tym zakończ słowo."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Co mówisz",
+            "Co słychać",
+            "Ile sylab"
+          ],
+          "rows": [
+            [
+              "le — rodzajnik",
+              "l i samogłoskę",
+              "jedna"
+            ],
+            [
+              "rue — ulica",
+              "r i francuskie u",
+              "jedna"
+            ],
+            [
+              "la rue — ulica z rodzajnikiem",
+              "najpierw la, potem rue",
+              "dwie"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rozpoznaj-rodzajnik",
+      "type": "listening",
+      "mode": "recognize",
+      "promptPl": "Który rodzajnik słyszysz?",
+      "textFr": "le",
+      "textPl": "rodzajnik określony rodzaju męskiego",
+      "choices": [
+        {
+          "id": "la",
+          "text": "la"
+        },
+        {
+          "id": "le",
+          "text": "le"
+        }
+      ],
+      "correctChoiceId": "le"
+    },
+    {
+      "id": "policz-sylaby",
+      "type": "listening",
+      "mode": "extract",
+      "promptPl": "Ile sylab słyszysz? Wpisz liczbę.",
+      "textFr": "rue",
+      "textPl": "ulica",
+      "answers": [
+        "1",
+        "jedna",
+        "jedną",
+        "jeden",
+        "1 sylaba",
+        "jedna sylaba",
+        "jedną sylabę"
+      ],
+      "explanationPl": "Rue ma jedną sylabę. Po u kończy się słowo, a końcowe e jest nieme."
+    },
+    {
+      "id": "powiedz-rue",
+      "type": "pronunciation",
+      "targetFr": "rue",
+      "acceptedIpa": [
+        "ʁy"
+      ]
+    }
+  ]
+}

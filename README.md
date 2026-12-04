@@ -70,6 +70,15 @@ Tym razem masz tylko polskie słowo „zupa”. Wpisujesz francuski odpowiednik 
 
 </details>
 
+## Tryby freestyle i fiszki
+
+W menu głównym wybierz jeden z trybów dostępnych poza lekcjami. Tryb fiszek i Gra w fiszki korzystają z kart ze wszystkich wczytanych lekcji.
+
+- **TTS freestyle** — wpisz dowolny tekst po francusku i naciśnij `Enter` lub wybierz **Odczytaj**. Baguette losuje głos przy każdym wejściu do trybu i używa go do wszystkich odczytów aż do powrotu do menu. Dźwięk jest generowany na bieżąco i odtwarzany z pamięci.
+- **STT freestyle** — wybierz **Nagraj**, powiedz coś po francusku i wybierz **Zakończ nagranie**. Na ekranie pojawi się transkrypcja Twojej wypowiedzi.
+- **Tryb fiszek** — przypomnij sobie francuskie hasło, odwróć kartę i odsłuchaj wymowę.
+- **Gra w fiszki** — wpisuj po francusku hasła z potasowanej talii i zatwierdzaj je klawiszem `Enter`. Po błędzie zobaczysz poprawną odpowiedź, a karta wróci na koniec kolejki. Runda kończy się, gdy poprawnie odpowiesz na wszystkie karty.
+
 ## Wymagania
 
 Do pełnego kursu potrzebujesz **macOS na Macu z Apple Silicon**, terminala **Kitty**, narzędzia **uv** i mikrofonu. Kitty wyświetla zdjęcia na fiszkach, a lokalne modele mowy korzystają z Apple Silicon.
@@ -87,12 +96,14 @@ Kurs uruchamiaj poleceniem `uv run --locked --extra audio python -m baguette`. M
 
 Konfiguracja pobiera kilka GB wag i generuje próbki głosów w `.baguette/`. Po przygotowaniu modeli synteza i rozpoznawanie działają lokalnie. Przy pierwszym nagraniu macOS może poprosić o dostęp do mikrofonu dla terminala.
 
+Postęp konfiguracji audio, komunikaty diagnostyczne i wyjście standardowe aplikacji trafiają do `.baguette/textual.log`.
+
 ## Modele mowy
 
 | Model | Rola w Baguette |
 | --- | --- |
 | [Qwen3-TTS 1.7B VoiceDesign · 8-bit](https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit) | Podczas konfiguracji tworzy z opisów cztery francuskie głosy: Camille, Luc, Claire i Hugo. |
-| [Qwen3-TTS 1.7B Base · 8-bit](https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit) | Na podstawie tekstu i próbki wybranego głosu nagrywa słowa, przykłady i dialogi. Każdy rozmówca zachowuje swój głos w obrębie dialogu. |
+| [Qwen3-TTS 1.7B Base · 8-bit](https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit) | Na podstawie tekstu i próbki głosu generuje nagrania do lekcji i odczytuje tekst wpisany w trybie TTS freestyle. Każdy rozmówca zachowuje swój głos w obrębie dialogu. |
 | [Qwen3-ASR 1.7B · 8-bit](https://huggingface.co/mlx-community/Qwen3-ASR-1.7B-8bit) | Rozpoznaje francuskie wypowiedzi w zadaniach z transkrypcją oraz w trybie STT freestyle. |
 | [wav2vec2 French Phonemizer v2 · CNAM](https://huggingface.co/Cnam-LMSSC/wav2vec2-french-phonemizer-v2) | W wybranych ćwiczeniach wymowy rozpoznaje głoski z nagrania. Gdy mówisz *tu*, aplikacja sprawdza, czy model rozpoznał /ty/. |
 

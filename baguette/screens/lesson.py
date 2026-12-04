@@ -1,4 +1,5 @@
 import asyncio
+import logging
 from collections.abc import Callable
 from threading import Event
 from typing import ClassVar
@@ -11,7 +12,7 @@ from textual.screen import Screen
 from textual.widgets import Button, Footer, Input, Static
 
 from ..answers import matches_answer, pronunciation_text
-from ..audio import Clip
+from ..audio import Clip, audio_error_message
 from ..course_app import CourseApp
 from ..lessons import (
     CourseEntry,
@@ -25,6 +26,8 @@ from ..lessons import (
 from ..slides import SlideView
 from .slide_clips import slide_clips
 from .study_session import StudySession
+
+logger = logging.getLogger(__name__)
 
 
 class LessonScreen(Screen):
@@ -175,8 +178,9 @@ class LessonScreen(Screen):
             return
         try:
             self.app.progress.complete(self.session.lesson_id)
-        except (OSError, ValueError) as error:
-            self.show_feedback(f"Błąd zapisu postępu: {error}. Spróbuj ponownie.", error=True)
+        except (OSError, ValueError):
+            logger.exception("Could not save lesson progress.")
+            self.show_feedback("Błąd zapisu postępu. Spróbuj ponownie.", error=True)
         else:
             self.app.completed.add(self.session.lesson_id)
             self.app.notify("Lekcja ukończona.")
@@ -286,7 +290,10 @@ class LessonScreen(Screen):
             self.recording = False
             self.clip = clip = self.app.audio.stop_recording()
         except Exception as error:
-            self.show_feedback(f"Błąd mikrofonu: {error}", error=True)
+            logger.exception("Could not record lesson audio.")
+            self.show_feedback(
+                audio_error_message(error, "Błąd mikrofonu. Szczegóły w .baguette/textual.log."), error=True
+            )
             return
         audio = self.app.audio
         self.do_audio(
@@ -311,9 +318,12 @@ class LessonScreen(Screen):
             try:
                 result = await asyncio.get_running_loop().run_in_executor(self.app.audio_executor, work, stop)
             except Exception as error:
+                logger.exception("Lesson audio operation failed.")
                 if not stop.is_set():
                     self.busy = False
-                    self.show_feedback(f"Błąd audio: {error}", error=True)
+                    self.show_feedback(
+                        audio_error_message(error, "Błąd audio. Szczegóły w .baguette/textual.log."), error=True
+                    )
                 return
             if stop.is_set():
                 return

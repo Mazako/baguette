@@ -1,8 +1,9 @@
 from __future__ import annotations
 
 import json
+import logging
 import wave
-from collections.abc import Callable, Iterable
+from collections.abc import Iterable
 from dataclasses import dataclass
 from hashlib import sha256
 from math import gcd
@@ -25,6 +26,8 @@ from scipy.signal import resample_poly
 from tqdm import tqdm
 from transformers import AutoModelForCTC, AutoProcessor
 
+logger = logging.getLogger(__name__)
+
 MODELS = {
     "voice-design": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
     "tts": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit",
@@ -46,7 +49,13 @@ VOICE_TEXT = "Bonjour. Est-ce que vous avez un moment ? Je voudrais vous poser u
 
 
 class AudioError(RuntimeError):
-    pass
+    def __init__(self, message: str, user_message: str) -> None:
+        super().__init__(message)
+        self.user_message = user_message
+
+
+def audio_error_message(error: Exception, fallback: str) -> str:
+    return error.user_message if isinstance(error, AudioError) else fallback
 
 
 @dataclass(frozen=True)
@@ -76,12 +85,15 @@ class Audio:
     def _model_path(self, name: str) -> Path:
         path = self.directory / "models" / name
         if not (path / "config.json").is_file():
-            raise AudioError("Brak modelu audio. Uruchom setup-audio.")
+            raise AudioError(
+                f"Audio model {name!r} is missing. Run setup-audio.",
+                "Brak modelu audio. Uruchom setup-audio.",
+            )
         return path
 
     def start_recording(self) -> None:
         if self._recording is not None:
-            raise AudioError("Nagranie jest już w toku.")
+            raise AudioError("A recording is already in progress.", "Nagranie jest już w toku.")
         self._parts = []
         self._overrun = False
 
@@ -111,7 +123,7 @@ class Audio:
     def stop_recording(self) -> Clip:
         stream = self._recording
         if stream is None:
-            raise AudioError("Najpierw rozpocznij nagranie.")
+            raise AudioError("No recording is in progress.", "Najpierw rozpocznij nagranie.")
         self._recording = None
         rate = round(stream.samplerate)
         try:
@@ -120,7 +132,10 @@ class Audio:
             stream.close()
         parts, self._parts = self._parts, []
         if not parts or self._overrun:
-            raise AudioError("Nie udało się nagrać całej próby. Spróbuj ponownie.")
+            raise AudioError(
+                "The full recording could not be captured.",
+                "Nie udało się nagrać całej próby. Spróbuj ponownie.",
+            )
         return Clip(np.concatenate(parts), rate)
 
     def play(self, clip: Clip, stop: Event) -> None:
@@ -155,7 +170,10 @@ class Audio:
     def _reference(self, voice: str) -> Path:
         reference = self.directory / "voices" / f"{voice}.wav"
         if not reference.is_file():
-            raise AudioError("Brak próbki głosu. Uruchom setup-audio.")
+            raise AudioError(
+                f"Voice sample {voice!r} is missing. Run setup-audio.",
+                "Brak próbki głosu. Uruchom setup-audio.",
+            )
         return reference
 
     def speak_freestyle(self, text: str, voice: str, stop: Event) -> None:
@@ -195,7 +213,7 @@ class Audio:
 def collect_audio(results) -> Clip:
     parts = list(results)
     if not parts:
-        raise AudioError("Model nie wygenerował dźwięku.")
+        raise AudioError("The model produced no audio.", "Model nie wygenerował dźwięku.")
     samples = np.concatenate([np.asarray(item.audio, dtype=np.float32).reshape(-1) for item in parts])
     return Clip(samples, int(parts[0].sample_rate))
 
@@ -222,9 +240,9 @@ def write_wave(path: Path, clip: Clip) -> None:
         temporary_path.unlink(missing_ok=True)
 
 
-def prepare_audio(directory: Path, report: Callable[[str], None] = print) -> None:
+def prepare_audio(directory: Path) -> None:
     for name, repo in MODELS.items():
-        report(f"Pobieranie {repo}…")
+        logger.info("Downloading %s.", repo)
         snapshot_download(
             repo_id=repo,
             local_dir=directory / "models" / name,
@@ -238,7 +256,7 @@ def prepare_audio(directory: Path, report: Callable[[str], None] = print) -> Non
             continue
         if designer is None:
             designer = cast(QwenModel, load_tts_model(directory / "models" / "voice-design"))
-        report(f"Tworzenie lokalnego głosu {voice}…")
+        logger.info("Generating the local voice sample for %s.", voice)
         results = designer.generate_voice_design(VOICE_TEXT, instruct=instruction, language="french")
         write_wave(reference, collect_audio(results))
-    report("Modele i próbki głosów są gotowe.")
+    logger.info("Audio models and voice samples are ready.")

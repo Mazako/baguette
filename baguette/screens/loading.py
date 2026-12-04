@@ -1,4 +1,5 @@
 import asyncio
+import logging
 from typing import ClassVar
 
 from textual import getters
@@ -7,10 +8,13 @@ from textual.binding import Binding, BindingType
 from textual.screen import Screen
 from textual.widgets import Footer, Static
 
+from ..audio import audio_error_message
 from ..course_app import CourseApp
 from .lesson import LessonScreen
 from .slide_clips import slide_clips
 from .study_session import StudySession
+
+logger = logging.getLogger(__name__)
 
 
 class LoadingScreen(Screen):
@@ -41,7 +45,9 @@ class LoadingScreen(Screen):
                 status.update(f"Przygotowywanie dźwięków… {index} / {len(clips)}")
                 await loop.run_in_executor(self.app.audio_executor, self.app.audio.synthesize, text, voice)
         except Exception as error:
-            status.update(f"Błąd przygotowania dźwięku: {error}\nWróć do menu klawiszem Esc, aby spróbować ponownie.")
+            logger.exception("Could not prepare lesson audio.")
+            message = audio_error_message(error, "Błąd przygotowania dźwięku. Szczegóły w .baguette/textual.log.")
+            status.update(f"{message}\nWróć do menu klawiszem Esc, aby spróbować ponownie.")
             return
         if self.is_current:
             self.app.switch_screen(LessonScreen(self.session))
