@@ -112,7 +112,7 @@ class CourseTests(unittest.IsolatedAsyncioTestCase):
                 patch("textual_image.renderable.tgp._send_tgp_message") as send_image,
             ):
                 await self.run_lesson(root, audio, send_image)
-            self.assertEqual(Progress(root / "data.json").read(), {"proba"})
+            self.assertEqual(Progress(root / ".baguette" / "data.json").read(), {"proba"})
             async with Baguette(root, kitty=False).run_test() as pilot:
                 item = pilot.app.screen.query_one(LessonItem)
                 self.assertIn("✓", str(item.title_label.render()))
@@ -225,7 +225,7 @@ class CourseTests(unittest.IsolatedAsyncioTestCase):
                     await pilot.press("right")
                 self.assertEqual(len(audio.played), 2)
                 self.assertIsInstance(pilot.app.screen.query_one("#lessons"), ListView)
-                self.assertFalse((root / "data.json").exists())
+                self.assertFalse((root / ".baguette" / "data.json").exists())
 
     async def test_flashcard_game_retries_and_counts_only_mastered_cards(self):
         with TemporaryDirectory() as temporary:
@@ -257,7 +257,19 @@ class CourseTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIn("2 / 2", str(screen.query_one("#position", Static).render()))
                 await pilot.press("enter")
                 self.assertIsInstance(pilot.app.screen.query_one("#lessons"), ListView)
-                self.assertFalse((root / "data.json").exists())
+                self.assertFalse((root / ".baguette" / "data.json").exists())
+
+    async def test_app_migrates_existing_progress(self):
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            previous = root / "data.json"
+            Progress(previous).complete("proba")
+
+            async with Baguette(root, audio=FakeAudio()).run_test() as pilot:
+                self.assertEqual(pilot.app.completed, {"proba"})
+
+            self.assertFalse(previous.exists())
+            self.assertEqual(Progress(root / ".baguette" / "data.json").read(), {"proba"})
 
     def test_invalid_lesson_does_not_hide_the_valid_one(self):
         with TemporaryDirectory() as temporary:

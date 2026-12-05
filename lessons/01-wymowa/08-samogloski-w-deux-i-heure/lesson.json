@@ -1,0 +1,189 @@
+{
+  "version": 1,
+  "id": "samogloski-w-deux-i-heure",
+  "title": "Samogłoski w deux i heure",
+  "objectivePl": "Rozróżniam i wymawiam /ø/ w «deux» oraz /œ/ w «heure». Mówię «deux heures» płynnie, z /z/ między samogłoskami.",
+  "slides": [
+    {
+      "id": "regula-wymowy",
+      "type": "note",
+      "title": "Reguła wymowy /ø/ i /œ/",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "W deux („dwa”) i heure („godzina”) litery eu oznaczają po jednej samogłosce. W obu słowach zaokrąglasz wargi. Przy /ø/ usta są mniej otwarte, a przy /œ/ opuszczasz żuchwę trochę niżej."
+        },
+        {
+          "type": "list",
+          "items": [
+            "/ø/ jak w deux. Zacznij od é w café („kawa”). Zaokrąglij wargi, trzymając język z przodu i zachowując podobne otwarcie ust.",
+            "/œ/ jak w heure. Zacznij od è w père („ojciec”). Zaokrąglij wargi w ten sam sposób. Usta zostają trochę szerzej otwarte."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Na kolejnych dwóch fiszkach odsłuchaj oba słowa. Powtórz je powoli i zwróć uwagę, przy którym szerzej otwierasz usta."
+        }
+      ]
+    },
+    {
+      "id": "liczebnik-deux",
+      "type": "flashcard",
+      "front": {
+        "pl": "dwa, dwie",
+        "image": {"path": "media/deux.jpg", "altPl": "Dwie filiżanki kawy obok siebie."}
+      },
+      "back": {
+        "fr": "deux",
+        "partOfSpeech": "other",
+        "example": {"fr": "Deux cafés, merci.", "pl": "Dwie kawy, dziękuję."}
+      }
+    },
+    {
+      "id": "heure",
+      "type": "flashcard",
+      "front": {
+        "pl": "godzina",
+        "image": {"path": "media/heure.jpg", "altPl": "Czerwony minutnik ustawiony na 60 minut."}
+      },
+      "back": {
+        "fr": "l’heure",
+        "partOfSpeech": "noun",
+        "forms": {"plural": "les heures"},
+        "example": {"fr": "Une heure ?", "pl": "Jedną godzinę?"}
+      }
+    },
+    {
+      "id": "sluchaj-deux",
+      "type": "listening",
+      "mode": "recognize",
+      "promptPl": "Które słowo słyszysz?",
+      "textFr": "deux",
+      "textPl": "dwa, dwie",
+      "choices": [
+        {"id": "deux", "text": "deux", "textFr": "Deux cafés."},
+        {"id": "heure", "text": "heure"}
+      ],
+      "correctChoiceId": "deux",
+      "explanationPl": "W deux po d słychać /ø/. Końcowe x w samym deux jest nieme."
+    },
+    {
+      "id": "rozpoznaj-heure",
+      "type": "listening",
+      "mode": "recognize",
+      "promptPl": "Które słowo słyszysz?",
+      "textFr": "heure",
+      "textPl": "godzina",
+      "choices": [
+        {"id": "deux", "text": "deux", "textFr": "Deux cafés."},
+        {"id": "heure", "text": "heure", "textFr": "Une heure."}
+      ],
+      "correctChoiceId": "heure",
+      "explanationPl": "W heure słychać /œ/, a zaraz po nim francuskie r."
+    },
+    {
+      "id": "samogloska-w-jeu",
+      "type": "listening",
+      "mode": "recognize",
+      "promptPl": "Którą samogłoskę słyszysz w drugim słowie?",
+      "textFr": "Un jeu ?",
+      "textPl": "Może jakaś gra?",
+      "choices": [
+        {"id": "otwarta", "text": "/œ/ jak w heure", "textFr": "Une heure."},
+        {"id": "przymknieta", "text": "/ø/ jak w deux", "textFr": "deux"}
+      ],
+      "correctChoiceId": "przymknieta",
+      "explanationPl": "W jeu słychać /ø/, tak jak w deux. Usta są mniej otwarte niż przy /œ/."
+    },
+    {
+      "id": "sluchaj-oeuf",
+      "type": "listening",
+      "mode": "recognize",
+      "promptPl": "Którą samogłoskę słyszysz w drugim słowie?",
+      "textFr": "Un œuf, merci.",
+      "textPl": "Jedno jajko, dziękuję.",
+      "choices": [
+        {"id": "otwarta", "text": "/œ/ jak w heure", "textFr": "heure"},
+        {"id": "przymknieta", "text": "/ø/ jak w deux", "textFr": "Deux cafés."}
+      ],
+      "correctChoiceId": "otwarta",
+      "explanationPl": "W œuf słychać /œ/, tak jak w heure. Po samogłosce w œuf słychać f."
+    },
+    {
+      "id": "jeu",
+      "type": "flashcard",
+      "front": {
+        "pl": "gra",
+        "image": {"path": "media/jeu.jpg", "altPl": "Rozłożona gra planszowa z pionkami i kostką."}
+      },
+      "back": {
+        "fr": "le jeu",
+        "partOfSpeech": "noun",
+        "example": {"fr": "Un jeu ?", "pl": "Może jakaś gra?"}
+      }
+    },
+    {
+      "id": "fiszka-oeuf",
+      "type": "flashcard",
+      "front": {
+        "pl": "jajko",
+        "image": {"path": "media/oeuf.jpg", "altPl": "Jedno jajko na małym talerzyku."}
+      },
+      "back": {
+        "fr": "l’œuf",
+        "partOfSpeech": "noun",
+        "example": {"fr": "Un œuf, merci.", "pl": "Jedno jajko, dziękuję."}
+      }
+    },
+    {
+      "id": "wymow-deux",
+      "type": "pronunciation",
+      "targetFr": "deux",
+      "acceptedIpa": ["dø"]
+    },
+    {
+      "id": "powiedz-heure",
+      "type": "pronunciation",
+      "targetFr": "heure",
+      "acceptedIpa": ["œʁ"]
+    },
+    {
+      "id": "regula-laczenia",
+      "type": "note",
+      "title": "Reguła łączenia w deux heures",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Gdy mówisz samo deux („dwa”), końcowe x jest nieme. Jest nieme także w deux cafés („dwie kawy”), gdzie następne słowo zaczyna się od /k/."
+        },
+        {
+          "type": "text",
+          "text": "W heure („godzina”) początkowe h jest nieme, a pierwszą słyszalną głoską jest /œ/. W deux heures („dwie godziny”) łączenie jest obowiązkowe. Końcowe x z deux brzmi wtedy jak /z/ w polskim „zamek” i rozpoczyna drugą sylabę."
+        },
+        {
+          "type": "text",
+          "text": "Powiedz deux heures jednym ciągiem. W pierwszej sylabie wymów /ø/. Drugą zacznij od /z/, a przy /œ/ otwórz usta trochę szerzej, nadal zaokrąglając wargi. W końcowym ćwiczeniu aplikacja sprawdzi, jakie słowa rozpoznała. Odsłuchaj wzór i swoją próbę. Sprawdź, czy słyszysz po kolei /ø/, /z/ i /œ/."
+        }
+      ]
+    },
+    {
+      "id": "deux-heures",
+      "type": "flashcard",
+      "front": {
+        "pl": "dwie godziny",
+        "image": {"path": "media/deux-heures.jpg", "altPl": "Minutnik z wyświetlaczem ustawionym na dwie godziny."}
+      },
+      "back": {
+        "fr": "deux heures",
+        "partOfSpeech": "expression",
+        "example": {"fr": "Deux heures ?", "pl": "Dwie godziny?"}
+      }
+    },
+    {
+      "id": "powiedz-deux-heures",
+      "type": "pronunciation",
+      "targetFr": "deux heures",
+      "acceptedTranscripts": ["2 heures", "2 h", "2h"]
+    }
+  ]
+}

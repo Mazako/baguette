@@ -32,14 +32,16 @@ class CourseApp(App[None]):
             self._capture_stdout = self._capture_stderr = diagnostics
             self.error_console = Console(file=diagnostics, markup=False, highlight=False, force_terminal=False)
         self.entries, self.errors = discover_lessons(root / "lessons")
-        self.progress = Progress(root / "data.json")
+        directory = root / ".baguette"
+        self.progress = Progress(directory / "data.json")
         try:
+            self.progress.migrate_from(root / "data.json")
             self.completed = self.progress.read()
         except (OSError, ValueError):
-            logger.exception("Could not read data.json.")
+            logger.exception("Could not load progress from %s.", self.progress.path)
             self.completed = set()
             self.errors.append("Nie można odczytać data.json. Szczegóły znajdziesz w .baguette/textual.log.")
-        self.audio = audio if audio is not None else Audio(root / ".baguette")
+        self.audio = audio if audio is not None else Audio(directory)
         self.audio_executor = ThreadPoolExecutor(max_workers=1)
         self.kitty = in_kitty() if kitty is None else kitty
 

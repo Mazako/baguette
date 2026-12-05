@@ -1,6 +1,8 @@
 import fcntl
 import json
 import os
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
@@ -8,6 +10,14 @@ from tempfile import NamedTemporaryFile
 class Progress:
     def __init__(self, path: Path) -> None:
         self.path = path
+
+    def migrate_from(self, previous_path: Path) -> None:
+        if self.path.exists() or not previous_path.exists():
+            return
+
+        with self._locked():
+            if not self.path.exists():
+                previous_path.replace(self.path)
 
     def read(self) -> set[str]:
         try:
@@ -23,10 +33,16 @@ class Progress:
             raise ValueError("Invalid completed lesson list.")
         return set(ids)
 
-    def complete(self, lesson_id: str) -> None:
+    @contextmanager
+    def _locked(self) -> Iterator[None]:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
         lock_path = self.path.with_name(f".{self.path.name}.lock")
         with lock_path.open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
+            yield
+
+    def complete(self, lesson_id: str) -> None:
+        with self._locked():
             completed = self.read()
             if lesson_id in completed:
                 return

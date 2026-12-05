@@ -92,7 +92,7 @@ uv sync --locked --extra audio
 uv run --locked --extra audio python -m baguette setup-audio
 ```
 
-Kurs uruchamiaj poleceniem `uv run --locked --extra audio python -m baguette`. Menu wczytuje lekcje z `lessons/*/*/lesson.json`. Stan materiałów znajdziesz w [rejestrze lekcji](docs/lesson-progress.md). Postęp ucznia zapisuje się lokalnie w `data.json`.
+Kurs uruchamiaj poleceniem `uv run --locked --extra audio python -m baguette`. Menu wczytuje lekcje z `lessons/*/*/lesson.json`. Stan materiałów znajdziesz w [rejestrze lekcji](docs/lesson-progress.md). Postęp ucznia zapisuje się lokalnie w `.baguette/data.json`.
 
 Konfiguracja pobiera kilka GB wag i generuje próbki głosów w `.baguette/`. Po przygotowaniu modeli synteza i rozpoznawanie działają lokalnie. Przy pierwszym nagraniu macOS może poprosić o dostęp do mikrofonu dla terminala.
 

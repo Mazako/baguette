@@ -77,7 +77,7 @@ Różnice między głoskami, np. *tu–tout*, ćwiczymy też w zadaniach ze słu
 
 `data.json` zawiera wersję formatu postępu i listę ukończonych identyfikatorów lekcji. Aplikacja zapisuje ukończenie po ostatnim slajdzie, gdy wszystkie ćwiczenia w danej sesji są zaliczone. Powtórne ukończenie tej samej lekcji nie dopisuje duplikatu. Częściowo ukończoną lekcję można zacząć ponownie od początku.
 
-Proponuję trzymać lokalny `data.json` w katalogu projektu. Zapis zastępuje poprzednią wersję dopiero po utworzeniu kompletnego pliku tymczasowego w tym samym katalogu. Nieczytelny plik powoduje komunikat i zostaje zachowany do odzyskania danych.
+Plik postępu znajduje się w `.baguette/data.json`. Przy uruchomieniu aplikacja przenosi `data.json` z katalogu projektu, jeśli zapis w nowym miejscu jeszcze nie istnieje. Zapis zastępuje poprzednią wersję dopiero po utworzeniu kompletnego pliku tymczasowego w tym samym katalogu. Nieczytelny plik powoduje komunikat i zostaje zachowany do odzyskania danych.
 
 ## Próba przed rozbudową kursu
 
